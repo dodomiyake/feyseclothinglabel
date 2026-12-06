@@ -1,0 +1,8 @@
+GLORIA (Remix) · Metheues · stained-glass Christmas music video
+
+Song: "Gloria (Remix)" by Metheues, an arrangement of the traditional carol "Angels We Have Heard on High" (public-domain words); recording owned by the artist, made with Suno, file supplied by the artist.
+Lyric timing and beat map: Suno lyric alignment and audio analysis for the song.
+Picture: drawn in code in this folder (gloria.js; the singer drawn with char80.js from the artist's own reference photo); no stock or generated images.
+Style grammar: "Stained Glass" style guide from Lemo-Opuscar (MIT / CC BY 4.0); no code or assets from its demo. The guide's "secular subjects" rule was set aside at the artist's request for a Christmas carol.
+Fonts (SIL Open Font License 1.1, via Google Fonts): Cinzel (Natanael Gama), IM Fell English (Igino Marini).
+Rendering: Playwright + Chromium, FFmpeg.
