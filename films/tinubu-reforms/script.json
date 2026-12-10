@@ -1,0 +1,104 @@
+{
+ "lines": [
+  {
+   "id": "a1",
+   "scene": "open",
+   "say": "Has the Tinubu administration done anything? The record says yes. But what it has done, and what it has achieved, are two different questions."
+  },
+  {
+   "id": "a2",
+   "scene": "open",
+   "say": "So in this video, every claim gets a label. Delivered. In progress, or a target. And not yet proven."
+  },
+  {
+   "id": "h1",
+   "scene": "health",
+   "say": "First, health. The Health Ministry reports three thousand, five hundred and twenty-six primary health centres revitalised, with around nine hundred more under way."
+  },
+  {
+   "id": "h2",
+   "scene": "health",
+   "say": "Seventy-eight thousand frontline health workers trained, and health-insurance enrolment up from about sixteen million, to nearly twenty-four million."
+  },
+  {
+   "id": "h3",
+   "scene": "health",
+   "say": "But staffing is the test. In an independent sample of one thousand four hundred and eighty centres, ninety-seven percent fell short of national staffing standards."
+  },
+  {
+   "id": "r1",
+   "scene": "roads",
+   "say": "Roads. The Works Ministry lists completed projects, including the Lafia bypass, Kaduna to Pambeguwa, and the Bodo-Bonny road and bridges."
+  },
+  {
+   "id": "r2",
+   "scene": "roads",
+   "say": "The big corridors, from Lagos to Calabar, and Sokoto to Badagry, are being built section by section. And they carry debt: seven hundred and forty-seven million dollars, for the first forty-seven kilometres of the coastal highway alone."
+  },
+  {
+   "id": "e1",
+   "scene": "power",
+   "say": "Electricity. Under the Electricity Act of twenty twenty-three, sixteen states had taken over regulating their own power markets by July twenty twenty-six."
+  },
+  {
+   "id": "e2",
+   "scene": "power",
+   "say": "A World Bank programme aims to bring power to seventeen and a half million people. That is a target, not a count of connections."
+  },
+  {
+   "id": "s1",
+   "scene": "school",
+   "say": "Next, education. The student loan fund, NELFUND, reports three hundred and seventy-five billion naira paid out by October twenty twenty-six."
+  },
+  {
+   "id": "s2",
+   "scene": "school",
+   "say": "Whether children are learning more, is still to be shown."
+  },
+  {
+   "id": "m1",
+   "scene": "money",
+   "say": "Now, the money. The World Bank found that between twenty twenty-three and twenty twenty-five, federation revenues rose sixty-nine percent, and state revenues ninety-three percent, after inflation."
+  },
+  {
+   "id": "m2",
+   "scene": "money",
+   "say": "But inflation kept squeezing households. A richer government is not yet a richer family."
+  },
+  {
+   "id": "t1",
+   "scene": "laws",
+   "say": "Then, the law. Four tax laws took effect in January twenty twenty-six, with relief for people on lower incomes, and for small companies."
+  },
+  {
+   "id": "t2",
+   "scene": "laws",
+   "say": "And on the eighth of December, the President signed the state police amendment. A policing law, and real results on safety, are still to come."
+  },
+  {
+   "id": "g1",
+   "scene": "farms",
+   "say": "On farms, a two-thousand-tractor programme is being handed out in phases. One programme, not two thousand new tractors every year."
+  },
+  {
+   "id": "v1",
+   "scene": "verdict",
+   "say": "So, three questions. Has the government acted? Yes."
+  },
+  {
+   "id": "v2",
+   "scene": "verdict",
+   "say": "Is every programme delivered? Not yet."
+  },
+  {
+   "id": "v3",
+   "scene": "verdict",
+   "say": "Has everyday life improved enough? That is not proven."
+  },
+  {
+   "id": "v4",
+   "scene": "verdict",
+   "say": "Credit the work. And keep measuring the results."
+  }
+ ]
+}
