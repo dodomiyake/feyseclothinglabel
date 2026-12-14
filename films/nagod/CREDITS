@@ -1,0 +1,7 @@
+NA GOD · Metheues · Ankara paper-cut music video
+
+Song: "Na God" by Metheues (Vibes and Blues / Metheues Music), owned by the artist. Used as mastered.
+Lyrics timing: speech recognition (faster-whisper) against the artist's lyrics, adjusted by hand.
+Picture: drawn in code (film.js, char80.js); wax-print patterns are original procedural designs.
+Fonts: Lilita One, Nunito (SIL Open Font License, via Google Fonts).
+Rendering: headless Chromium (Playwright) + ffmpeg.

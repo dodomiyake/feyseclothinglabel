@@ -1,0 +1,5 @@
+audio/
+out/
+review/
+*.mp4
+align.py
