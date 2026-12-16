@@ -1,0 +1,7 @@
+OYA GAGA · Metheues · Lagos street-graffiti music video
+
+Song: "Oya Gaga" by Metheues (Vibes and Blues / Metheues Music), owned by the artist. Used as mastered.
+Lyrics timing: Suno word alignment of the artist's own track; beat grid fitted with librosa (128 BPM).
+Picture: drawn in code (film.js, char80.js). Walls, tags, stencils and the yellow minibus are original drawings.
+Fonts: Sedgwick Ave Display, Bungee, Permanent Marker, Nunito (SIL Open Font License, via Google Fonts).
+Rendering: headless Chromium (Playwright) + ffmpeg.
