@@ -1,0 +1,8 @@
+JINGLE BELLS · Metheues · claymation Christmas music video
+
+Song: "Jingle Bells" arranged and performed by Metheues (Vibes and Bells / Metheues Music), owned by the artist. Used as mastered.
+Lyrics: traditional ("Jingle Bells", James Lord Pierpont, 1857, public domain), as sung by the artist.
+Lyrics timing: Suno word alignment of the artist's own track; beat grid fitted with librosa (127.6 BPM).
+Picture: drawn in code (film.js, char80.js) as a stop-motion clay look: village, sleigh, horse, dolls and the artist's character are original drawings.
+Fonts: Fredoka, Nunito (SIL Open Font License, via Google Fonts).
+Rendering: headless Chromium (Playwright) + ffmpeg.
