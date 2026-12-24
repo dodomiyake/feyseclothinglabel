@@ -1,0 +1,44 @@
+# python3 edit.py → out/seg*.mp4 and cityboy-street-interview-woolwich.mp4 (YouTube 16:9)
+# Portrait phone footage centred on a blurred copy of itself, branded side panels, name straps.
+import json, subprocess, sys
+EDL = json.load(open('edl.json'))
+FPS, FADE = 30, 0.35
+def run(cmd):
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode: print(r.stderr[-3000:]); sys.exit(1)
+parts = []
+for n, seg in enumerate(EDL, 1):
+    for m, (a, b) in enumerate(seg['keep']):
+        parts.append((n, m, seg, a, b))
+files = []
+for i, (n, m, seg, a, b) in enumerate(parts):
+    d = round(b - a, 3)
+    first, last = i == 0, i == len(parts) - 1
+    t0 = sum(pb - pa for (_, _, s2, pa, pb) in parts[:i] if s2 is seg)  # time of this piece inside its segment
+    ins = ['-ss', str(a), '-t', str(d), '-i', f"src/{seg['src']}.mp4"]
+    over = []
+    for g in seg['gfx']:  # [png, start, end] in segment time
+        s, e = max(g[1] - t0, 0), min(g[2] - t0, d)
+        if e <= 0 or s >= d: continue
+        over.append((g[0], s, e, g[1] - t0 >= 0, g[2] - t0 <= d))
+    for g in over: ins += ['-loop', '1', '-t', str(d), '-i', f'gfx/{g[0]}.png']
+    fc = ["[0:v]split[a][b]",
+          "[a]scale=1920:-2,crop=1920:1080,boxblur=30:3,eq=brightness=-0.22:saturation=0.8[bg]",
+          "[b]scale=-2:1080[fg]", "[bg][fg]overlay=(W-w)/2:0,fps=30[v0]"]
+    for k, (png, s, e, fin, fout) in enumerate(over):
+        f = "format=rgba"
+        if fin and s > 0: f += f",fade=t=in:st={s}:d=0.4:alpha=1"
+        if fout and e < d: f += f",fade=t=out:st={round(e - .4, 3)}:d=0.4:alpha=1"
+        fc.append(f"[{k + 1}:v]{f}[g{k}]")
+        fc.append(f"[v{k}][g{k}]overlay=enable='between(t,{s},{e})'[v{k + 1}]")
+    vf = f"[v{len(over)}]fade=t=in:st=0:d={FADE},fade=t=out:st={d - FADE}:d={FADE},format=yuv420p[vo]"
+    if last: vf = f"[v{len(over)}]fade=t=in:st=0:d={FADE},fade=t=out:st={d - 1.2}:d=1.2,format=yuv420p[vo]"
+    fc.append(vf)
+    fc.append(f"[0:a]highpass=f=80,afftdn=nf=-25,loudnorm=I=-15:TP=-1.5:LRA=11,aresample=48000,afade=t=in:st=0:d={FADE},afade=t=out:st={d - (1.2 if last else FADE)}:d={1.2 if last else FADE}[ao]")
+    out = f'out/p{i:02d}.mp4'
+    run(['ffmpeg', '-v', 'error', '-y', *ins, '-filter_complex', ';'.join(fc), '-map', '[vo]', '-map', '[ao]', '-t', str(d),
+         '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-r', str(FPS), '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2', out])
+    files.append(out); print(out, d, flush=True)
+open('out/list.txt', 'w').write(''.join(f"file '{f[4:]}'\n" for f in files))
+run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', 'out/list.txt', '-c', 'copy', '-movflags', '+faststart', 'cityboy-street-interview-woolwich.mp4'])
+print('done')
