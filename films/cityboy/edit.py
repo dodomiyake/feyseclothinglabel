@@ -14,6 +14,8 @@ files = []
 for i, (n, m, seg, a, b) in enumerate(parts):
     d = round(b - a, 3)
     first, last = i == 0, i == len(parts) - 1
+    fi = 0.15 if i and parts[i - 1][2] is seg else FADE   # a cut inside one interview: short dip
+    fo = 0.15 if not last and parts[i + 1][2] is seg else FADE
     t0 = sum(pb - pa for (_, _, s2, pa, pb) in parts[:i] if s2 is seg)  # time of this piece inside its segment
     ins = ['-ss', str(a), '-t', str(d), '-i', f"src/{seg['src']}.mp4"]
     over = []
@@ -31,10 +33,10 @@ for i, (n, m, seg, a, b) in enumerate(parts):
         if fout and e < d: f += f",fade=t=out:st={round(e - .4, 3)}:d=0.4:alpha=1"
         fc.append(f"[{k + 1}:v]{f}[g{k}]")
         fc.append(f"[v{k}][g{k}]overlay=enable='between(t,{s},{e})'[v{k + 1}]")
-    vf = f"[v{len(over)}]fade=t=in:st=0:d={FADE},fade=t=out:st={d - FADE}:d={FADE},format=yuv420p[vo]"
+    vf = f"[v{len(over)}]fade=t=in:st=0:d={fi},fade=t=out:st={d - fo}:d={fo},format=yuv420p[vo]"
     if last: vf = f"[v{len(over)}]fade=t=in:st=0:d={FADE},fade=t=out:st={d - 1.2}:d=1.2,format=yuv420p[vo]"
     fc.append(vf)
-    fc.append(f"[0:a]highpass=f=80,afftdn=nf=-25,loudnorm=I=-15:TP=-1.5:LRA=11,aresample=48000,afade=t=in:st=0:d={FADE},afade=t=out:st={d - (1.2 if last else FADE)}:d={1.2 if last else FADE}[ao]")
+    fc.append(f"[0:a]highpass=f=80,afftdn=nf=-25,loudnorm=I=-15:TP=-1.5:LRA=11,aresample=48000,afade=t=in:st=0:d={fi},afade=t=out:st={d - (1.2 if last else fo)}:d={1.2 if last else fo}[ao]")
     out = f'out/p{i:02d}.mp4'
     run(['ffmpeg', '-v', 'error', '-y', *ins, '-filter_complex', ';'.join(fc), '-map', '[vo]', '-map', '[ao]', '-t', str(d),
          '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-r', str(FPS), '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2', out])
