@@ -1,6 +1,6 @@
 # python3 edit.py → out/seg*.mp4 and cityboy-street-interview-woolwich.mp4 (YouTube 16:9)
 # Portrait phone footage centred on a blurred copy of itself, branded side panels, name straps.
-import json, subprocess, sys
+import json, os, subprocess, sys
 EDL = json.load(open('edl.json'))
 FPS, FADE = 30, 0.35
 def run(cmd):
@@ -38,9 +38,13 @@ for i, (n, m, seg, a, b) in enumerate(parts):
     fc.append(vf)
     fc.append(f"[0:a]highpass=f=80,afftdn=nf=-25,loudnorm=I=-15:TP=-1.5:LRA=11,aresample=48000,afade=t=in:st=0:d={fi},afade=t=out:st={d - (1.2 if last else fo)}:d={1.2 if last else fo}[ao]")
     out = f'out/p{i:02d}.mp4'
+    files.append(out)
+    if os.path.exists(out) and '--force' not in sys.argv: continue  # already rendered
+    if not os.path.exists(f"src/{seg['src']}.mp4"): print('MISSING source clip', seg['src']); continue
     run(['ffmpeg', '-v', 'error', '-y', *ins, '-filter_complex', ';'.join(fc), '-map', '[vo]', '-map', '[ao]', '-t', str(d),
          '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-r', str(FPS), '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2', out])
-    files.append(out); print(out, d, flush=True)
+    print(out, d, flush=True)
+if not all(os.path.exists(f) for f in files): sys.exit('not all parts rendered yet')
 open('out/list.txt', 'w').write(''.join(f"file '{f[4:]}'\n" for f in files))
 run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', 'out/list.txt', '-c', 'copy', '-movflags', '+faststart', 'cityboy-street-interview-woolwich.mp4'])
 print('done')
