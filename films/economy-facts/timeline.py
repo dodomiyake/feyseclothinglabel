@@ -28,8 +28,8 @@ def fix_words(ws, script):
 GAP, t = 0.35, 0.6; items = []
 for i, x in enumerate(S):
     if 'n' in x:
-        v = json.load(open(f'audio/voice/n{i}.json')); ws = fix_words(v['words'], x['n'])
-        items.append({'k': 'n', 'i': i, 't0': round(t, 3), 't1': round(t + v['dur'], 3), 'file': f'audio/voice/n{i}.wav', 'say': x['n'],
+        v = json.load(open(f'audio/voice_om/n{i}.json')); ws = fix_words(v['words'], x['n'])
+        items.append({'k': 'n', 'i': i, 't0': round(t, 3), 't1': round(t + v['dur'], 3), 'file': f'audio/voice_om/n{i}.wav', 'say': x['n'],
                       'words': [[w, round(t + a, 3), round(t + b, 3)] for w, a, b in ws]})
         t += v['dur'] + GAP
     else:
