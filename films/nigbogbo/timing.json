@@ -1,0 +1,356 @@
+{
+ "lines": [
+  {
+   "sec": "intro",
+   "i": 0,
+   "text": "Thank you Lord...",
+   "t0": 4.52,
+   "e": 6.4,
+   "t1": 9.0
+  },
+  {
+   "sec": "intro",
+   "i": 1,
+   "text": "Metheues...",
+   "t0": 10.07,
+   "e": 10.9,
+   "t1": 13.5
+  },
+  {
+   "sec": "intro",
+   "i": 2,
+   "text": "Metheues Music...",
+   "t0": 15.12,
+   "e": 16.6,
+   "t1": 19.2
+  },
+  {
+   "sec": "verse1",
+   "i": 0,
+   "text": "When I look at where I started",
+   "t0": 22.24,
+   "e": 25.22,
+   "t1": 27.62
+  },
+  {
+   "sec": "verse1",
+   "i": 1,
+   "text": "And the road that brought me here",
+   "t0": 27.7,
+   "e": 29.83,
+   "t1": 32.43
+  },
+  {
+   "sec": "verse1",
+   "i": 2,
+   "text": "Every step along the journey",
+   "t0": 33.14,
+   "e": 36.03,
+   "t1": 38.45
+  },
+  {
+   "sec": "verse1",
+   "i": 3,
+   "text": "I can see Your hand was there",
+   "t0": 38.53,
+   "e": 40.65,
+   "t1": 43.25
+  },
+  {
+   "sec": "verse1",
+   "i": 4,
+   "text": "When the night was dark around me",
+   "t0": 44.18,
+   "e": 46.73,
+   "t1": 49.33
+  },
+  {
+   "sec": "verse1",
+   "i": 5,
+   "text": "And the way was hard to see",
+   "t0": 49.55,
+   "e": 51.7,
+   "t1": 54.3
+  },
+  {
+   "sec": "verse1",
+   "i": 6,
+   "text": "You were standing right beside me",
+   "t0": 55.06,
+   "e": 57.83,
+   "t1": 59.4
+  },
+  {
+   "sec": "verse1",
+   "i": 7,
+   "text": "Still protecting me",
+   "t0": 59.48,
+   "e": 63.52,
+   "t1": 64.72
+  },
+  {
+   "sec": "chorus1",
+   "i": 0,
+   "text": "Ni gbogbo ona e se",
+   "t0": 64.8,
+   "e": 68.7,
+   "t1": 70.24
+  },
+  {
+   "sec": "chorus1",
+   "i": 1,
+   "text": "Ni gbogbo ona e se o Baba",
+   "t0": 70.32,
+   "e": 74.45,
+   "t1": 75.93
+  },
+  {
+   "sec": "chorus1",
+   "i": 2,
+   "text": "Ni gbogbo ona e se",
+   "t0": 76.01,
+   "e": 79.11,
+   "t1": 81.44
+  },
+  {
+   "sec": "chorus1",
+   "i": 3,
+   "text": "Ni gbogbo ona e se o Baba",
+   "t0": 81.52,
+   "e": 85.65,
+   "t1": 87.35
+  },
+  {
+   "sec": "chorus1",
+   "i": 4,
+   "text": "Ni gbogbo ona e se",
+   "t0": 87.43,
+   "e": 90.49,
+   "t1": 92.87
+  },
+  {
+   "sec": "chorus1",
+   "i": 5,
+   "text": "Ni gbogbo ona e se o Baba",
+   "t0": 92.95,
+   "e": 98.75,
+   "t1": 101.35
+  },
+  {
+   "sec": "verse2",
+   "i": 0,
+   "text": "You have been my strength and shelter",
+   "t0": 102.8,
+   "e": 105.74,
+   "t1": 108.23
+  },
+  {
+   "sec": "verse2",
+   "i": 1,
+   "text": "You have been my guiding light",
+   "t0": 108.31,
+   "e": 110.78,
+   "t1": 113.38
+  },
+  {
+   "sec": "verse2",
+   "i": 2,
+   "text": "When the storms were rising higher",
+   "t0": 113.84,
+   "e": 116.74,
+   "t1": 119.19
+  },
+  {
+   "sec": "verse2",
+   "i": 3,
+   "text": "You were fighting every fight",
+   "t0": 119.27,
+   "e": 121.51,
+   "t1": 123.84
+  },
+  {
+   "sec": "verse2",
+   "i": 4,
+   "text": "Even when I did not know it",
+   "t0": 123.92,
+   "e": 127.63,
+   "t1": 129.29
+  },
+  {
+   "sec": "verse2",
+   "i": 5,
+   "text": "You were working things for good",
+   "t0": 129.37,
+   "e": 132.21,
+   "t1": 134.81
+  },
+  {
+   "sec": "verse2",
+   "i": 6,
+   "text": "Every blessing that surrounds me",
+   "t0": 134.9,
+   "e": 138.78,
+   "t1": 140.15
+  },
+  {
+   "sec": "verse2",
+   "i": 7,
+   "text": "Shows Your love has stood",
+   "t0": 140.23,
+   "e": 144.29,
+   "t1": 145.53
+  },
+  {
+   "sec": "chorus2",
+   "i": 0,
+   "text": "Ni gbogbo ona e se",
+   "t0": 145.61,
+   "e": 148.9,
+   "t1": 151.2
+  },
+  {
+   "sec": "chorus2",
+   "i": 1,
+   "text": "Ni gbogbo ona e se o Baba",
+   "t0": 151.28,
+   "e": 155.41,
+   "t1": 156.65
+  },
+  {
+   "sec": "chorus2",
+   "i": 2,
+   "text": "Ni gbogbo ona e se",
+   "t0": 156.73,
+   "e": 159.99,
+   "t1": 162.25
+  },
+  {
+   "sec": "chorus2",
+   "i": 3,
+   "text": "Ni gbogbo ona e se o Baba",
+   "t0": 162.33,
+   "e": 166.45,
+   "t1": 167.76
+  },
+  {
+   "sec": "chorus2",
+   "i": 4,
+   "text": "Ni gbogbo ona e se",
+   "t0": 167.84,
+   "e": 171.16,
+   "t1": 173.3
+  },
+  {
+   "sec": "chorus2",
+   "i": 5,
+   "text": "Ni gbogbo ona e se o Baba",
+   "t0": 173.38,
+   "e": 177.57,
+   "t1": 178.78
+  },
+  {
+   "sec": "bridge",
+   "i": 0,
+   "text": "For every door You opened",
+   "t0": 178.86,
+   "e": 181.14,
+   "t1": 183.74
+  },
+  {
+   "sec": "bridge",
+   "i": 1,
+   "text": "For every prayer You heard",
+   "t0": 184.3,
+   "e": 186.5,
+   "t1": 189.1
+  },
+  {
+   "sec": "bridge",
+   "i": 2,
+   "text": "For every silent miracle",
+   "t0": 189.83,
+   "e": 192.27,
+   "t1": 194.87
+  },
+  {
+   "sec": "bridge",
+   "i": 3,
+   "text": "Beyond what I deserved",
+   "t0": 195.59,
+   "e": 198.09,
+   "t1": 200.69
+  },
+  {
+   "sec": "chorus3",
+   "i": 0,
+   "text": "Ni gbogbo ona e se",
+   "t0": 201.12,
+   "e": 204.57,
+   "t1": 206.8
+  },
+  {
+   "sec": "chorus3",
+   "i": 1,
+   "text": "Ni gbogbo ona e se o Baba",
+   "t0": 206.88,
+   "e": 211.33,
+   "t1": 212.33
+  },
+  {
+   "sec": "chorus3",
+   "i": 2,
+   "text": "Ni gbogbo ona e se",
+   "t0": 212.41,
+   "e": 215.84,
+   "t1": 217.92
+  },
+  {
+   "sec": "chorus3",
+   "i": 3,
+   "text": "Ni gbogbo ona e se o Baba",
+   "t0": 218.0,
+   "e": 222.13,
+   "t1": 223.37
+  },
+  {
+   "sec": "chorus3",
+   "i": 4,
+   "text": "Ni gbogbo ona e se",
+   "t0": 223.45,
+   "e": 226.91,
+   "t1": 228.99
+  },
+  {
+   "sec": "chorus3",
+   "i": 5,
+   "text": "Ni gbogbo ona e se o Baba",
+   "t0": 229.07,
+   "e": 234.37,
+   "t1": 236.97
+  },
+  {
+   "sec": "outro",
+   "i": 0,
+   "text": "I'm forever grateful to you Lord...",
+   "t0": 237.09,
+   "e": 239.31,
+   "t1": 241.91
+  },
+  {
+   "sec": "outro",
+   "i": 1,
+   "text": "Metheues...",
+   "t0": 242.45,
+   "e": 243.4,
+   "t1": 246.0
+  },
+  {
+   "sec": "outro",
+   "i": 2,
+   "text": "Metheues Music...",
+   "t0": 246.86,
+   "e": 247.91,
+   "t1": 249.66
+  }
+ ]
+}
