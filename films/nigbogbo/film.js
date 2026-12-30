@@ -1,10 +1,10 @@
-// "Ni Gbogbo Ona E Se" (Metheues) — adire indigo music video. Every frame drawn in code by render(t).
-// Look: hand-dyed indigo cloth; white resist patterns (adire) "dye in" with a soft bleed that sharpens;
-// gold is kept for God's presence (the hand, the light beside him, "o Baba").
+// "Ni Gbogbo Ona E Se" (Metheues) — golden-hour silhouette music video. Every frame drawn in code by render(t).
+// Look: huge glowing skies (sunset, night, storm, sunrise), layered hills, rim-lit silhouettes for the wide shots,
+// and Metheues in his own colours, warm-lit, for the close-ups. God is shown only as light: rays, the sun, a glow beside him.
 (() => {
 'use strict';
 const W = 1920, H = 1080;
-const TM = window.TIMING, DUR = TM.dur, BEATS = TM.beats, RMS = TM.rms;
+const TM = window.TIMING, DUR = TM.dur, RMS = TM.rms;
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const pr = (t, a, d) => clamp((t - a) / d);
@@ -13,134 +13,104 @@ const eio = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
 const lerp = (a, b, k) => a + (b - a) * k;
 const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 const rng = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let x = Math.imul(s ^ s >>> 15, 1 | s); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; };
-const loud = t => { const i = Math.floor(t * 10); return RMS[clamp(i, 0, RMS.length - 1)] || 0; };
-const swell = t => { let s = 0; for (let d = -6; d <= 6; d++) s += loud(t + d * .1); return s / 13; }; // smoothed vocal swell
-const breath = t => .5 + .5 * Math.sin(t * Math.PI * 2 / 4.6); // slow, rubato-friendly breathing
-
-// ---------------- palette ----------------
-const IND = '#1B2B63', IND2 = '#13204D', IND3 = '#0B1536', NIGHT = '#070E26';
-const CREAM = '#E9EEF8', PALE = '#BFD0EE', GOLD = '#F2C14E', GOLD2 = '#FFE3A0';
-const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${a})`; };
-
-// ---------------- the cloth: mottled indigo dye, fine weave, grain ----------------
-const CLOTH = mk(W + 120, H + 120); {
-  const g = CLOTH.getContext('2d'), R = rng(11), CW = CLOTH.width, CHh = CLOTH.height;
-  const bg = g.createLinearGradient(0, 0, 0, CHh); bg.addColorStop(0, IND2); bg.addColorStop(.55, IND); bg.addColorStop(1, IND2); g.fillStyle = bg; g.fillRect(0, 0, CW, CHh);
-  for (let i = 0; i < 70; i++) { const x = R() * CW, y = R() * CHh, r = 80 + R() * 340, dark = R() < .55, gr = g.createRadialGradient(x, y, 0, x, y, r);
-    gr.addColorStop(0, dark ? 'rgba(6,12,40,.32)' : 'rgba(70,100,190,.16)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); }
-  g.globalAlpha = .07; for (let y = 0; y < CHh; y += 3) { g.fillStyle = (y / 3) % 2 ? '#8FA8E0' : '#050A22'; g.fillRect(0, y, CW, 1); }
-  g.globalAlpha = .05; for (let x = 0; x < CW; x += 3) { g.fillStyle = (x / 3) % 2 ? '#8FA8E0' : '#050A22'; g.fillRect(x, 0, 1, CHh); }
-  g.globalAlpha = 1; const im = g.getImageData(0, 0, CW, CHh), d = im.data;
-  for (let p = 0; p < d.length; p += 4) { const n = (R() - .5) * 18; d[p] += n; d[p + 1] += n; d[p + 2] += n * 1.2; } g.putImageData(im, 0, 0);
-}
-function cloth(g, t, night = 0) {
-  const dx = -60 + Math.sin(t * .05) * 40, dy = -60 + Math.cos(t * .04) * 30; g.drawImage(CLOTH, dx, dy);
-  if (night > 0) { g.fillStyle = rgba(NIGHT, .62 * night); g.fillRect(0, 0, W, H); }
-}
-
-// ---------------- resist-dye drawing: a soft bleed that sharpens as the dye "takes" ----------------
-// k: 0 → nothing, 1 → crisp. col: cream by default, gold for God's presence.
-function dye(g, k, col, fn, o = {}) {
-  if (k <= 0) return; const a = clamp(k * 1.4);
-  g.save(); g.strokeStyle = col; g.fillStyle = col; g.lineCap = 'round'; g.lineJoin = 'round';
-  g.shadowColor = col; g.shadowBlur = lerp(28, o.glow ?? 4, eout(clamp(k))); g.globalAlpha = a * (o.alpha ?? 1);
-  fn(g); g.restore();
-}
+const loud = t => RMS[clamp(Math.floor(t * 10), 0, RMS.length - 1)] || 0;
+const swell = t => { let s = 0; for (let d = -6; d <= 6; d++) s += loud(t + d * .1); return s / 13; };
+const breath = t => .5 + .5 * Math.sin(t * Math.PI * 2 / 4.6);
+const hex = h => { const n = parseInt(h.slice(1), 16); return [n >> 16, n >> 8 & 255, n & 255]; };
+const rgba = (h, a) => { const [r, g, b] = hex(h); return `rgba(${r},${g},${b},${a})`; };
 const P = g => g.beginPath();
 const circ = (g, x, y, r) => { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); };
+const INK = '#160B0E', GOLD = '#FFC46B', GOLD2 = '#FFE7B0', CREAM = '#FFF4E2';
 
-// ---------------- adire motifs ----------------
-// oniko: tie-dye concentric rings with ticks, revealed ring by ring
-function oniko(g, x, y, r, k, col = CREAM, o = {}) {
-  const n = o.rings ?? 4;
-  for (let i = 0; i < n; i++) { const kk = clamp(k * (n + 1) - i); if (kk <= 0) continue; const rr = r * (1 - i / n * .78);
-    dye(g, kk, col, g => { g.lineWidth = Math.max(2, r * .045); circ(g, x, y, rr); g.stroke();
-      if (i % 2 === 0) { const m = 24; for (let j = 0; j < m; j++) { const a = j / m * Math.PI * 2 + (o.spin || 0); P(g); g.moveTo(x + Math.cos(a) * rr * .9, y + Math.sin(a) * rr * .9); g.lineTo(x + Math.cos(a) * rr * 1.06, y + Math.sin(a) * rr * 1.06); g.stroke(); } }
-      else { const m = 18; for (let j = 0; j < m; j++) { const a = j / m * Math.PI * 2 - (o.spin || 0); circ(g, x + Math.cos(a) * rr * .93, y + Math.sin(a) * rr * .93, Math.max(2, r * .022)); g.fill(); } } }); }
-  dye(g, clamp(k * (n + 1) - n), col, g => { circ(g, x, y, r * .12); g.fill(); });
+// ---------------- skies ----------------
+// each: gradient stops top→horizon, sun colour, haze, land tones (far → near)
+const SKY = {
+  dawn:    { st: ['#2B2A5E', '#8A4F7D', '#F08A5D', '#FFD18A'], sun: '#FFE6A8', haze: '#FFB880', land: ['#7A4A63', '#4E2C45', '#2A1626', '#160B12'] },
+  sunset:  { st: ['#3A1F4D', '#B8475A', '#F5793F', '#FFC266'], sun: '#FFE0A0', haze: '#FF9A55', land: ['#7B3A45', '#4F2232', '#2B1220', '#160910'] },
+  night:   { st: ['#05081C', '#0D1438', '#22285A', '#3E3A6E'], sun: '#E8ECFF', haze: '#4A4A80', land: ['#232650', '#171A3A', '#0D0F26', '#070816'] },
+  storm:   { st: ['#1A1C26', '#2E3240', '#4B4E5C', '#6E6A70'], sun: '#C9C3C0', haze: '#6E6A72', land: ['#3A3A44', '#26262E', '#17171D', '#0C0C10'] },
+  sunrise: { st: ['#3D6FB0', '#8FB4D8', '#FFC98C', '#FFE9B8'], sun: '#FFF6DA', haze: '#FFD9A0', land: ['#8C6A70', '#5C3E4A', '#33202C', '#1A0E16'] },
+  gold:    { st: ['#7A3E2E', '#D9773E', '#FFB55A', '#FFE3A0'], sun: '#FFF3CF', haze: '#FFC070', land: ['#9A5A3A', '#663624', '#3A1C16', '#1C0C0A'] },
+};
+const HOR = 700; // horizon line
+function sky(g, S, t, o = {}) {
+  const gr = g.createLinearGradient(0, 0, 0, HOR + 60); S.st.forEach((c, i) => gr.addColorStop(i / (S.st.length - 1), c)); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  if (o.stars) { const R = rng(9); for (let i = 0; i < 220; i++) { const x = R() * W, y = R() * HOR * .9, tw = .5 + .5 * Math.sin(t * (1 + R() * 2) + i); g.fillStyle = `rgba(255,255,255,${(.25 + .6 * R()) * tw * o.stars})`; g.fillRect(x, y, R() < .1 ? 3 : 2, R() < .1 ? 3 : 2); } }
+  const sx = o.sx ?? 1250, sy = o.sy ?? HOR - 40, sr = o.sr ?? 90;
+  if (o.sun !== false) { // glow, rays, disc
+    g.save(); g.globalCompositeOperation = 'lighter';
+    const gl = g.createRadialGradient(sx, sy, 0, sx, sy, 900 * (o.glow ?? 1)); gl.addColorStop(0, rgba(S.sun, .75)); gl.addColorStop(.18, rgba(S.haze, .35)); gl.addColorStop(1, rgba(S.haze, 0)); g.fillStyle = gl; g.fillRect(0, 0, W, H);
+    if (o.rays) { const n = 18; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2 + t * .02, w = .05 + .03 * Math.sin(i * 3.1);
+      g.fillStyle = rgba(S.sun, .09 * o.rays); P(g); g.moveTo(sx, sy); g.arc(sx, sy, 2200, a - w, a + w); g.fill(); } }
+    g.restore();
+    g.fillStyle = S.sun; g.shadowColor = S.sun; g.shadowBlur = 60; circ(g, sx, sy, sr); g.fill(); g.shadowBlur = 0;
+  }
+  if (o.moon) { g.fillStyle = '#F1F0FF'; g.shadowColor = '#C8D0FF'; g.shadowBlur = 50; P(g); g.arc(o.moon[0], o.moon[1], 60, 0, 7); g.arc(o.moon[0] + 24, o.moon[1] - 12, 52, 0, 7, true); g.fill('evenodd'); g.shadowBlur = 0; }
 }
-// eleko panel: a square tile with one of several starch-resist fillings
-function panel(g, x, y, s, kind, k, col = CREAM) {
-  dye(g, k, col, g => { g.lineWidth = 3; g.strokeRect(x - s / 2, y - s / 2, s, s); g.lineWidth = 2;
-    const q = s / 2 - 10;
-    if (kind === 0) { for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) { circ(g, x + i * q / 2.4, y + j * q / 2.4, s * .03); g.fill(); } }
-    else if (kind === 1) { for (let i = -3; i <= 3; i++) { P(g); g.moveTo(x - q, y + i * q / 3.5); for (let j = 0; j <= 8; j++) g.lineTo(x - q + j * q / 4, y + i * q / 3.5 + (j % 2 ? -q / 9 : q / 9)); g.stroke(); } }
-    else if (kind === 2) { for (let i = 0; i < 4; i++) { P(g); g.moveTo(x, y - q); g.quadraticCurveTo(x + q * (.3 + i * .18), y, x, y + q); g.quadraticCurveTo(x - q * (.3 + i * .18), y, x, y - q); g.stroke(); } }
-    else if (kind === 3) { for (let i = 1; i <= 3; i++) { circ(g, x, y, q * i / 3.2); g.stroke(); } P(g); g.moveTo(x - q, y - q); g.lineTo(x + q, y + q); g.moveTo(x + q, y - q); g.lineTo(x - q, y + q); g.stroke(); }
-    else { for (let i = -3; i <= 3; i++) { P(g); g.moveTo(x + i * q / 3.5, y - q); g.lineTo(x + i * q / 3.5, y + q); g.stroke(); } for (let i = -1; i <= 1; i++) { circ(g, x, y + i * q / 1.6, s * .07); g.fill(); } }
-  });
+// soft layered clouds, lit on the sun side
+function clouds(g, S, t, o = {}) {
+  const R = rng(o.seed ?? 4), n = o.n ?? 9, dark = o.dark ?? 0;
+  for (let i = 0; i < n; i++) {
+    const y = 80 + R() * (HOR - 260) * (o.high ?? 1), w = 260 + R() * 520, sp = 4 + R() * 8, x = ((R() * (W + w * 2) + t * sp * (o.speed ?? 1)) % (W + w * 2)) - w;
+    const base = dark ? `rgba(30,30,40,${.55 + .35 * dark})` : rgba(S.st[1], .55), lit = dark ? `rgba(120,115,125,${.5 * (1 - dark * .5)})` : rgba(S.haze, .55);
+    g.save(); g.translate(0, y); g.scale(1, .5); // flattened, overlapping puffs read as cloud banks, not dots
+    for (let j = 0; j < 9; j++) { const cx = x + (j - 4) * w * .12, cy = Math.sin(j * 1.7 + i) * 40, r = w * (.26 + .08 * Math.sin(j + i * 2));
+      const gr = g.createRadialGradient(cx, cy - r * .35, r * .05, cx, cy, r); gr.addColorStop(0, lit); gr.addColorStop(.6, base); gr.addColorStop(1, base.replace(/[\d.]+\)$/, '0)'));
+      g.fillStyle = gr; circ(g, cx, cy, r); g.fill(); } g.restore();
+  }
 }
-// a full wall of panels that dye in one after another, on the beat
-function panelWall(g, t, t0, o = {}) {
-  const s = o.s ?? 180, cols = Math.ceil(W / s) + 1, rows = Math.ceil(H / s) + 1, R = rng(o.seed ?? 3);
-  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) { const d = (R() * .6 + (i + j) * .09) * (o.spread ?? 3); const k = pr(t, t0 + d, 1.4);
-    panel(g, i * s + (o.ox ?? 0), j * s + (o.oy ?? 0), s - 16, (i * 7 + j * 3 + (o.seed ?? 0)) % 5, k * (o.alpha ?? .32), CREAM); }
+function birds(g, t, k = 1, seed = 2) { const R = rng(seed); g.save(); g.strokeStyle = rgba(INK, .8 * k); g.lineWidth = 3; g.lineCap = 'round';
+  for (let i = 0; i < 9; i++) { const x = ((R() * W + t * (30 + R() * 30)) % (W + 200)) - 100, y = 160 + R() * 260 + Math.sin(t + i) * 10, s = 8 + R() * 10, f = Math.sin(t * 6 + i) * .6;
+    P(g); g.moveTo(x - s, y - s * f); g.quadraticCurveTo(x - s * .4, y - s * .2, x, y); g.quadraticCurveTo(x + s * .4, y - s * .2, x + s, y - s * f); g.stroke(); } g.restore(); }
+// rolling hills, far to near, with a little atmospheric haze
+const HILL = (x, i, seed) => HOR - 60 + i * 70 + Math.sin(x * (.0022 + i * .0007) + seed + i) * (60 - i * 8) + Math.sin(x * .009 + i * 3) * 12;
+function land(g, S, o = {}) {
+  const n = o.layers ?? 4, seed = o.seed ?? 1;
+  for (let i = 0; i < n; i++) { g.fillStyle = S.land[i]; P(g); g.moveTo(0, H); for (let x = 0; x <= W; x += 24) g.lineTo(x, HILL(x, i, seed) + (o.lift ?? 0) * (i + 1)); g.lineTo(W, H); g.fill();
+    if (i === 0) { const hz = g.createLinearGradient(0, HOR - 120, 0, HOR + 80); hz.addColorStop(0, rgba(S.haze, 0)); hz.addColorStop(1, rgba(S.haze, .25)); g.fillStyle = hz; g.fillRect(0, HOR - 120, W, 200); } }
 }
-function zigzag(g, x0, x1, y, amp, k, col = CREAM, lw = 4) {
-  dye(g, k, col, g => { g.lineWidth = lw; P(g); const n = Math.round((x1 - x0) / (amp * 1.4)); g.moveTo(x0, y);
-    for (let i = 1; i <= n * k; i++) g.lineTo(x0 + i * (x1 - x0) / n, y + (i % 2 ? -amp : amp)); g.stroke(); });
+function ground(g, S, y = 960) { g.fillStyle = S.land[3]; P(g); g.moveTo(0, H); g.lineTo(0, y + 20); for (let x = 0; x <= W; x += 30) g.lineTo(x, y + Math.sin(x * .004) * 18); g.lineTo(W, H); g.fill(); grass(g, S, y); }
+function grass(g, S, y) { const R = rng(13); g.strokeStyle = S.land[3]; g.lineWidth = 3; for (let i = 0; i < 260; i++) { const x = R() * W, h = 12 + R() * 34, yy = y + Math.sin(x * .004) * 18 + 4; P(g); g.moveTo(x, yy); g.quadraticCurveTo(x + 4, yy - h * .6, x + (R() - .5) * 14, yy - h); g.stroke(); } }
+function road(g, S, k = 1) { // a long road to the horizon
+  g.fillStyle = rgba(S.haze, .35); P(g); g.moveTo(760, H); g.bezierCurveTo(860, 900, 1150, 820, 1010, HOR + 12); g.lineTo(1020, HOR + 12); g.bezierCurveTo(1190, 820, 990, 900, 1180, H); g.fill();
+  g.strokeStyle = rgba(GOLD2, .45 * k); g.lineWidth = 3; g.setLineDash([22, 26]); P(g); g.moveTo(970, H); g.bezierCurveTo(1010, 900, 1170, 820, 1015, HOR + 12); g.stroke(); g.setLineDash([]);
 }
-function dotsLine(g, x0, y0, x1, y1, n, r, k, col = CREAM) { for (let i = 0; i < n; i++) { const kk = clamp(k * n - i); if (kk <= 0) break; const u = i / (n - 1);
-  dye(g, kk, col, g => { circ(g, lerp(x0, x1, u), lerp(y0, y1, u), r); g.fill(); }); } }
-function leaf(g, x, y, s, rot, k, col = CREAM) {
-  dye(g, k, col, g => { g.save(); g.translate(x, y); g.rotate(rot); g.lineWidth = Math.max(2, s * .06);
-    P(g); g.moveTo(0, 0); g.quadraticCurveTo(s * .5, -s * .45, s, 0); g.quadraticCurveTo(s * .5, s * .45, 0, 0); g.stroke();
-    P(g); g.moveTo(0, 0); g.lineTo(s * .9, 0); for (let i = 1; i < 4; i++) { g.moveTo(s * i / 4, 0); g.lineTo(s * i / 4 + s * .12, -s * .16); g.moveTo(s * i / 4, 0); g.lineTo(s * i / 4 + s * .12, s * .16); } g.stroke(); g.restore(); });
-}
-function flower(g, x, y, r, k, col = CREAM) { for (let i = 0; i < 8; i++) leaf(g, x, y, r, i / 8 * Math.PI * 2, clamp(k * 1.3 - i * .04), col); dye(g, k, col, g => { circ(g, x, y, r * .16); g.fill(); }); }
-function star(g, x, y, r, k, col = CREAM) { dye(g, k, col, g => { g.lineWidth = Math.max(2, r * .12); P(g); for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; g.moveTo(x, y); g.lineTo(x + Math.cos(a) * r * (i % 2 ? .5 : 1), y + Math.sin(a) * r * (i % 2 ? .5 : 1)); } g.stroke(); }); }
-function moon(g, x, y, r, k) { dye(g, k, CREAM, g => { P(g); g.arc(x, y, r, 0, Math.PI * 2); g.arc(x + r * .38, y - r * .18, r * .86, 0, Math.PI * 2, true); g.fill('evenodd'); }); }
-function heart(g, x, y, s, k, col = GOLD) { dye(g, k, col, g => { g.lineWidth = s * .06; P(g); g.moveTo(x, y + s * .35);
-  g.bezierCurveTo(x - s * .9, y - s * .2, x - s * .45, y - s * .85, x, y - s * .38); g.bezierCurveTo(x + s * .45, y - s * .85, x + s * .9, y - s * .2, x, y + s * .35); g.stroke();
-  for (let i = 0; i < 14; i++) { const a = i / 14; circ(g, x + Math.cos(a * Math.PI * 2) * s * .14, y - s * .15 + Math.sin(a * Math.PI * 2) * s * .14, s * .02); g.fill(); } }, { glow: 14 }); }
-// God's hand: a large open palm outline with an oniko eye of light in the palm — never a face or figure
-function palm(g, x, y, s, k, col = GOLD) {
-  dye(g, k, col, g => { g.save(); g.translate(x, y); g.lineWidth = s * .035; P(g);
-    g.moveTo(-.42 * s, .55 * s); g.quadraticCurveTo(-.5 * s, .05 * s, -.38 * s, -.12 * s);
-    const f = [[-.34, -.72], [-.12, -.92], [.1, -.88], [.3, -.66]];
-    f.forEach(([fx, fy], i) => { g.lineTo(fx * s, fy * s + .1 * s); g.quadraticCurveTo((fx + .05) * s, (fy - .05) * s, (fx + .12) * s, fy * s + .08 * s); g.lineTo((fx + .13) * s, -.12 * s); });
-    g.quadraticCurveTo(.55 * s, -.25 * s, .62 * s, -.05 * s); g.quadraticCurveTo(.5 * s, .2 * s, .38 * s, .55 * s); g.stroke(); g.restore(); }, { glow: 18 });
-  oniko(g, x, y + s * .14, s * .2, clamp(k * 1.2 - .2), col, { rings: 3, spin: k });
-}
-function door(g, x, y, w, h, open, k) {
-  dye(g, k, CREAM, g => { g.lineWidth = 4; g.strokeRect(x - w / 2 - 14, y - h - 14, w + 28, h + 14); });
-  if (open > 0) { g.save(); g.globalCompositeOperation = 'lighter'; const gr = g.createLinearGradient(x, y - h, x, y); gr.addColorStop(0, rgba(GOLD2, .65 * open)); gr.addColorStop(1, rgba(GOLD, .25 * open));
-    g.fillStyle = gr; g.fillRect(x - w / 2 * open, y - h, w * open, h);
-    g.globalAlpha = .18 * open; P(g); g.moveTo(x - w / 2 * open, y); g.lineTo(x + w / 2 * open, y); g.lineTo(x + w * 1.6, H); g.lineTo(x - w * 1.6, H); g.fill(); g.restore(); }
-  const lw = w / 2 * (1 - open * .92);
-  [[-1, x - w / 2], [1, x + w / 2]].forEach(([s, ex]) => { const px = ex, qx = ex - s * lw;
-    dye(g, k, CREAM, g => { g.lineWidth = 3; P(g); g.moveTo(px, y - h); g.lineTo(qx, y - h + h * .04 * open); g.lineTo(qx, y - h * .04 * open); g.lineTo(px, y); g.closePath(); g.stroke();
-      const cx = (px + qx) / 2; for (let i = 1; i < 4; i++) { circ(g, cx, y - h * i / 4, Math.max(3, lw * .12)); g.stroke(); } }); });
-}
-function house(g, x, y, s, k) { dye(g, k, CREAM, g => { g.lineWidth = s * .03; P(g); g.moveTo(x - s * .65, y - s * .55); g.lineTo(x, y - s); g.lineTo(x + s * .65, y - s * .55); g.stroke();
-  g.strokeRect(x - s * .48, y - s * .55, s * .96, s * .55); for (let i = -2; i <= 2; i++) { P(g); g.moveTo(x + i * s * .1 - s * .1, y - s * .62 - Math.abs(i) * -.0); g.lineTo(x + i * s * .1, y - s * .84 + Math.abs(i) * s * .09); g.lineTo(x + i * s * .1 + s * .1, y - s * .62); g.stroke(); } }); }
-function footprint(g, x, y, s, rot, k) { dye(g, k, CREAM, g => { g.save(); g.translate(x, y); g.rotate(rot); P(g); g.ellipse(0, 0, s * .32, s * .55, 0, 0, Math.PI * 2); g.fill();
-  for (let i = 0; i < 4; i++) { circ(g, -s * .24 + i * s * .16, -s * .7 - (i === 0 ? s * .04 : 0), s * .08); g.fill(); } g.restore(); }); }
-// the road: two dotted edges and a zigzag centre, winding to the horizon
-const ROAD = u => ({ x: 960 + Math.sin(u * 3.1 + .4) * 380 * (1 - u * .8), y: lerp(1040, 470, Math.pow(u, .8)), w: lerp(340, 26, u) });
-function road(g, k, col = CREAM) {
-  const n = 46; for (let s of [-1, 1]) for (let i = 0; i < n; i++) { const u = i / n; if (u > k) break; const p = ROAD(u); dye(g, clamp((k - u) * 8), col, g => { circ(g, p.x + s * p.w / 2, p.y, lerp(9, 2, u)); g.fill(); }); }
-  dye(g, clamp(k * 1.2), col, g => { g.lineWidth = 3; g.setLineDash([18, 16]); P(g); for (let i = 0; i <= 60 * k; i++) { const p = ROAD(i / 60); i ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y); } g.stroke(); g.setLineDash([]); }, { alpha: .6 });
-}
-function hills(g, k, night = 0) {
-  const c = night ? '#0C1639' : '#16255A';
-  g.fillStyle = c; P(g); g.moveTo(0, 560); for (let x = 0; x <= W; x += 40) g.lineTo(x, 520 + Math.sin(x * .004 + 1) * 40 + Math.sin(x * .011) * 16); g.lineTo(W, H); g.lineTo(0, H); g.fill();
-  zigzag(g, 0, W, 470 + 30, 14, k * .7, PALE, 3);
-}
-// a soft column of gold light: God present beside him, never drawn as a figure
-function presence(g, x, y, h, k, t) {
-  if (k <= 0) return; g.save(); g.globalCompositeOperation = 'lighter';
-  const gr = g.createLinearGradient(x - 160, 0, x + 160, 0); gr.addColorStop(0, rgba(GOLD, 0)); gr.addColorStop(.5, rgba(GOLD2, .45 * k * (.85 + .15 * breath(t)))); gr.addColorStop(1, rgba(GOLD, 0));
-  g.fillStyle = gr; g.fillRect(x - 160, y - h, 320, h);
-  const rg = g.createRadialGradient(x, y - h * .6, 0, x, y - h * .6, 260); rg.addColorStop(0, rgba(GOLD2, .35 * k)); rg.addColorStop(1, rgba(GOLD, 0)); g.fillStyle = rg; g.fillRect(x - 260, y - h * .6 - 260, 520, 520);
-  g.restore(); for (let i = 0; i < 9; i++) { const yy = y - ((t * 40 + i * 97) % h), xx = x + Math.sin(t + i * 2) * 50; dye(g, k * .8, GOLD2, g => { circ(g, xx, yy, 3); g.fill(); }); }
-}
-function rain(g, t, k, slant = .25) { if (k <= 0) return; const R = rng(5); g.save(); g.strokeStyle = rgba(PALE, .45 * k); g.lineWidth = 2;
-  for (let i = 0; i < 160; i++) { const x0 = R() * (W + 400) - 200, sp = 900 + R() * 500, y = ((t * sp + R() * H) % (H + 200)) - 100, x = x0 + y * slant; P(g); g.moveTo(x, y); g.lineTo(x - 26 * slant, y - 26); g.stroke(); } g.restore(); }
-function storm(g, t, t0, k) { for (let i = 0; i < 5; i++) { const y = 300 + i * 120 - Math.min(1, k) * 60 * i, amp = 22 + i * 6; zigzag(g, -50, W + 50, y + Math.sin(t * 2 + i) * 14, amp, clamp(k * 1.5 - i * .15), PALE, 4); } rain(g, t, k); }
+function acacia(g, x, y, s, col = INK) { g.fillStyle = col; g.strokeStyle = col; g.lineWidth = s * .05; P(g); g.moveTo(x, y); g.lineTo(x - s * .05, y - s * .55); g.lineTo(x - s * .35, y - s * .8); g.moveTo(x - s * .05, y - s * .55); g.lineTo(x + s * .3, y - s * .85); g.stroke();
+  P(g); g.ellipse(x - s * .05, y - s * .9, s * .7, s * .13, 0, 0, 7); g.fill(); P(g); g.ellipse(x + s * .25, y - s * .97, s * .4, s * .09, 0, 0, 7); g.fill(); }
+function palm(g, x, y, s, t, col = INK) { g.strokeStyle = col; g.fillStyle = col; g.lineWidth = s * .04; P(g); g.moveTo(x, y); g.quadraticCurveTo(x + s * .12, y - s * .5, x + s * .05, y - s); g.stroke();
+  for (let i = 0; i < 7; i++) { const a = -Math.PI / 2 + (i - 3) * .45 + Math.sin(t * .8 + i) * .04, ex = x + s * .05 + Math.cos(a) * s * .55, ey = y - s + Math.sin(a) * s * .3 + s * .12;
+    P(g); g.moveTo(x + s * .05, y - s); g.quadraticCurveTo(x + s * .05 + Math.cos(a) * s * .3, y - s - s * .12, ex, ey); g.lineWidth = s * .03; g.stroke(); } }
+function house(g, x, y, s, lit = 1) { g.fillStyle = INK; g.fillRect(x - s * .5, y - s * .5, s, s * .5); P(g); g.moveTo(x - s * .62, y - s * .48); g.lineTo(x, y - s * .9); g.lineTo(x + s * .62, y - s * .48); g.fill();
+  g.fillStyle = rgba(GOLD2, .9 * lit); g.shadowColor = GOLD; g.shadowBlur = 30 * lit; g.fillRect(x - s * .3, y - s * .36, s * .16, s * .14); g.fillRect(x + s * .12, y - s * .36, s * .16, s * .14); g.shadowBlur = 0; }
+function rain(g, t, k) { if (k <= 0) return; const R = rng(5); g.save(); g.strokeStyle = `rgba(210,215,230,${.4 * k})`; g.lineWidth = 2;
+  for (let i = 0; i < 220; i++) { const x0 = R() * (W + 400) - 200, sp = 1100 + R() * 500, y = ((t * sp + R() * H) % (H + 200)) - 100, x = x0 + y * .22; P(g); g.moveTo(x, y); g.lineTo(x - 7, y - 30); g.stroke(); } g.restore(); }
+function lightning(g, t, t0) { const ph = (t - t0) % 5.3; if (ph > .22) return; const R = rng(Math.floor((t - t0) / 5.3) + 3);
+  g.save(); g.fillStyle = `rgba(230,235,255,${.35 * (1 - ph / .22)})`; g.fillRect(0, 0, W, H); g.strokeStyle = '#F4F6FF'; g.lineWidth = 4; g.shadowColor = '#C8D2FF'; g.shadowBlur = 30;
+  let x = 300 + R() * 1300, y = 0; P(g); g.moveTo(x, y); while (y < HOR - 80) { x += (R() - .5) * 120; y += 40 + R() * 50; g.lineTo(x, y); } g.stroke(); g.restore(); }
+// God's light breaking through: wedges of light from a point in the sky onto the land
+function godRays(g, x, y, k, t, tx = 960) { if (k <= 0) return; g.save(); g.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 7; i++) { const off = (i - 3) * 110 + Math.sin(t * .3 + i) * 20, w = 40 + (i % 3) * 30;
+    const gr = g.createLinearGradient(x, y, tx + off, H); gr.addColorStop(0, rgba(GOLD2, .32 * k)); gr.addColorStop(1, rgba(GOLD, 0)); g.fillStyle = gr;
+    P(g); g.moveTo(x - 10, y); g.lineTo(x + 10, y); g.lineTo(tx + off + w, H); g.lineTo(tx + off - w, H); g.fill(); } g.restore(); }
+function presence(g, x, y, h, k, t) { if (k <= 0) return; g.save(); g.globalCompositeOperation = 'lighter';
+  const gr = g.createLinearGradient(x - 170, 0, x + 170, 0); gr.addColorStop(0, rgba(GOLD, 0)); gr.addColorStop(.5, rgba(GOLD2, .42 * k * (.85 + .15 * breath(t)))); gr.addColorStop(1, rgba(GOLD, 0)); g.fillStyle = gr; g.fillRect(x - 170, y - h, 340, h);
+  const rg = g.createRadialGradient(x, y - h * .55, 0, x, y - h * .55, 280); rg.addColorStop(0, rgba(GOLD2, .3 * k)); rg.addColorStop(1, rgba(GOLD, 0)); g.fillStyle = rg; g.fillRect(x - 280, y - h * .55 - 280, 560, 560); g.restore();
+  motes(g, t, x, y - h * .5, 160, h * .5, k); }
+function motes(g, t, cx, cy, rx, ry, k = 1, n = 30) { const R = rng(21); g.save(); g.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < n; i++) { const x = cx + (R() - .5) * 2 * rx + Math.sin(t * .5 + i) * 20, y = cy + (R() - .5) * 2 * ry - ((t * (10 + R() * 14)) % 120);
+    g.fillStyle = rgba(GOLD2, (.25 + .5 * R()) * k * (.5 + .5 * Math.sin(t * 2 + i))); circ(g, x, y, 1.5 + R() * 2.5); g.fill(); } g.restore(); }
+function flare(g, sx, sy, k = 1) { g.save(); g.globalCompositeOperation = 'lighter'; const dx = W / 2 - sx, dy = H / 2 - sy;
+  [[.4, 40, .10], [.7, 80, .06], [1.2, 26, .12], [1.6, 120, .05]].forEach(([f, r, a]) => { const x = sx + dx * f * 2, y = sy + dy * f * 2, gr = g.createRadialGradient(x, y, 0, x, y, r);
+    gr.addColorStop(0, `rgba(255,220,170,${a * k})`); gr.addColorStop(1, 'rgba(255,220,170,0)'); g.fillStyle = gr; circ(g, x, y, r); g.fill(); }); g.restore(); }
+function lanterns(g, t, k, seed = 8) { const R = rng(seed); g.save(); g.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 26; i++) { const x = 300 + R() * 1320 + Math.sin(t * .4 + i) * 20, sp = 18 + R() * 20, y = 960 - ((t * sp + R() * 900) % 900), a = clamp((y - 80) / 300) * k;
+    const gr = g.createRadialGradient(x, y, 0, x, y, 26); gr.addColorStop(0, `rgba(255,214,140,${.9 * a})`); gr.addColorStop(1, 'rgba(255,170,80,0)'); g.fillStyle = gr; circ(g, x, y, 26); g.fill(); } g.restore(); }
+function flowers(g, t, k, y = 980) { const R = rng(31); for (let i = 0; i < 70; i++) { const x = R() * W, kk = clamp(k * 1.6 - R() * .6), h = (30 + R() * 50) * kk, sw = Math.sin(t * 1.4 + i) * 6;
+  if (kk <= 0) continue; g.strokeStyle = INK; g.lineWidth = 3; P(g); g.moveTo(x, y + 30); g.quadraticCurveTo(x + sw * .5, y + 30 - h * .5, x + sw, y + 30 - h); g.stroke();
+  g.fillStyle = [GOLD, '#FF8A5C', '#FFE08A'][i % 3]; for (let j = 0; j < 5; j++) { const a = j / 5 * Math.PI * 2; circ(g, x + sw + Math.cos(a) * 7 * kk, y + 30 - h + Math.sin(a) * 7 * kk, 5 * kk); g.fill(); } } }
 
-// ---------------- the hero: Metheues as a resist print (indigo + cream), chain kept bright ----------------
-const CH = mk(1400, 1800), chg = CH.getContext('2d'), DT = mk(1400, 1800), dtg = DT.getContext('2d');
+// ---------------- Metheues: rim-lit silhouette (wide) or his own colours, warm-lit (close) ----------------
+const CH = mk(1400, 1800), chg = CH.getContext('2d'), SIL = mk(1400, 1800), slg = SIL.getContext('2d');
 const POSE = {
   stand: { lsh: 0.22, lel: -0.25, rsh: -0.22, rel: 0.25 }, up: { lsh: -2.6, lel: -0.3, rsh: 2.6, rel: 0.3 }, open: { lsh: -1.5, lel: -0.2, rsh: 1.5, rel: 0.2 },
   chest: { lsh: 0.22, lel: -0.25, rsh: 0.9, rel: 1.9 }, wave: { lsh: 0.22, lel: -0.25, rsh: 2.3, rel: 0.9 }, pray: { lsh: 0.5, lel: 2.4, rsh: -0.5, rel: -2.4 },
@@ -149,136 +119,142 @@ const POSE = {
 const walk = t => { const ph = t * Math.PI * 1.6; return { lsh: 0.3 * Math.sin(ph), lel: -0.3, rsh: 0.3 * Math.sin(ph), rel: 0.3, lhip: 0.25 * Math.sin(ph), lkn: 0.2 + .2 * Math.max(0, Math.sin(ph)), rhip: -0.25 * Math.sin(ph), rkn: -0.2 - .2 * Math.max(0, -Math.sin(ph)), bob: Math.abs(Math.sin(ph)) * 10 }; };
 const sway = t => { const s = Math.sin(t * Math.PI * 2 / 4.6); return { lsh: -2.3 + .18 * s, lel: -0.35, rsh: 2.3 + .18 * s, rel: 0.35, lean: .03 * s, lhip: .05 * s, rhip: -.05 * s }; };
 const singing = t => TM.lines.some(l => t >= l.t0 && t <= l.e + .15 && !(['intro', 'outro'].includes(l.sec) && l.i >= 1));
-function hero(g, x, y, h, t, o = {}) {
+function drawChar(t, o) {
   chg.setTransform(1, 0, 0, 1, 0, 0); chg.clearRect(0, 0, 1400, 1800); chg.save(); chg.translate(700, 620); API_LW.v = 1.2;
   const sing = o.mouth !== false && singing(t), mouth = sing ? [1, 2, 1, 3][Math.floor(t * 7) % 4] : 0;
-  const blink = o.blink ?? ((t % 4.3) > 4.15 ? 1 : 0), ho = { set: 'day', turn: o.turn ?? 0.12, expr: o.expr || (sing ? 'grin' : 'smile'), mouth, blink, look: o.look };
-  if (o.mode === 'bust') C80.bust(chg, { ...ho, bottom: 1100 });
-  else { let p = o.pose || POSE.stand; if (p === 'walk') p = walk(t); if (p === 'sway') p = sway(t); C80.body(chg, p, ho); }
+  const ho = { set: o.set || 'dusk', turn: o.turn ?? 0.12, expr: o.expr || (sing ? 'grin' : 'smile'), mouth, blink: o.blink ?? ((t % 4.3) > 4.15 ? 1 : 0), look: o.look };
+  if (o.mode === 'bust') C80.bust(chg, { ...ho, bottom: 1100 }); else { let p = o.pose || POSE.stand; if (p === 'walk') p = walk(t); if (p === 'sway') p = sway(t); C80.body(chg, p, ho); }
   API_LW.v = 1; chg.restore();
-  // resist-print duotone: grey → multiply cream → lighten indigo, then restore the figure's alpha
-  dtg.setTransform(1, 0, 0, 1, 0, 0); dtg.globalCompositeOperation = 'source-over'; dtg.clearRect(0, 0, 1400, 1800);
-  dtg.filter = 'grayscale(1) contrast(1.35) brightness(1.25)'; dtg.drawImage(CH, 0, 0); dtg.filter = 'none';
-  dtg.globalCompositeOperation = 'multiply'; dtg.fillStyle = '#EEF1F8'; dtg.fillRect(0, 0, 1400, 1800);
-  dtg.globalCompositeOperation = 'lighten'; dtg.fillStyle = '#22357A'; dtg.fillRect(0, 0, 1400, 1800);
-  dtg.globalCompositeOperation = 'destination-in'; dtg.drawImage(CH, 0, 0); dtg.globalCompositeOperation = 'source-over';
-  const s = h / 1280; g.save(); g.translate(x, y); if (o.flip) g.scale(-1, 1); g.rotate(o.rot || 0); g.scale(s, s); g.translate(-700, -1600);
-  // cream resist outline around the figure, then the print
-  g.save(); g.shadowColor = o.glow ? GOLD2 : CREAM; g.shadowBlur = o.glow ? 14 + 16 * o.glow : 14; for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; g.drawImage(DT, Math.cos(a) * 7, Math.sin(a) * 7); } g.restore();
-  g.save(); g.globalCompositeOperation = 'source-over'; g.drawImage(DT, 0, 0); g.restore(); g.restore();
 }
-// the figure's cream outline needs a solid silhouette; build it once per hero call from DT
-// (done implicitly: the 8 offset prints above form a pale halo because the print is cream at its edges)
+function silOf(col) { slg.setTransform(1, 0, 0, 1, 0, 0); slg.globalCompositeOperation = 'source-over'; slg.clearRect(0, 0, 1400, 1800); slg.drawImage(CH, 0, 0); slg.globalCompositeOperation = 'source-in'; slg.fillStyle = col; slg.fillRect(0, 0, 1400, 1800); slg.globalCompositeOperation = 'source-over'; }
+// silhouette: a gold rim on the sun side, then solid ink
+function shadowMan(g, x, y, h, t, o = {}) {
+  drawChar(t, o); const s = h / 1280, side = o.sunSide ?? 1;
+  g.save(); g.translate(x, y); if (o.flip) g.scale(-1, 1); g.scale(s, s); g.translate(-700, -1600);
+  silOf(o.rim || GOLD2); g.save(); g.shadowColor = o.rim || GOLD; g.shadowBlur = 26; g.drawImage(SIL, side * 7, -3); g.restore();
+  silOf(o.ink || INK); g.drawImage(SIL, 0, 0); g.restore();
+}
+// close-up in his own colours, graded by the scene's light
+function colourMan(g, x, y, h, t, o = {}) {
+  drawChar(t, o); const side = o.sunSide ?? 1;
+  chg.save(); chg.globalCompositeOperation = 'source-atop'; const gr = chg.createLinearGradient(side > 0 ? 1400 : 0, 0, side > 0 ? 0 : 1400, 0);
+  gr.addColorStop(0, rgba(o.warm || '#FFB060', .30)); gr.addColorStop(.6, 'rgba(80,40,60,.10)'); gr.addColorStop(1, 'rgba(40,20,50,.34)'); chg.fillStyle = gr; chg.fillRect(0, 0, 1400, 1800); chg.restore();
+  const s = h / 1280; g.save(); g.translate(x, y); if (o.flip) g.scale(-1, 1); g.scale(s, s); g.translate(-700, -1600);
+  silOf(GOLD2); g.save(); g.shadowColor = GOLD; g.shadowBlur = 30; g.globalAlpha = .8; g.drawImage(SIL, side * 8, -4); g.restore();
+  g.drawImage(CH, 0, 0); g.restore();
+}
 
-// ---------------- handwritten / title text ----------------
+// ---------------- text ----------------
 function words(g, txt, x, y, size, col, t, t0, o = {}) {
-  const k = pr(t, t0, o.d ?? 1.2); if (k <= 0) return; g.save(); g.font = `${o.font || '700'} ${size}px ${o.face || 'Caveat'}`; g.textAlign = o.align || 'center'; g.textBaseline = 'middle';
-  g.shadowColor = col; g.shadowBlur = lerp(30, o.glow ?? 6, eout(k)); g.globalAlpha = clamp(k * 1.4) * (o.alpha ?? 1); g.fillStyle = col; g.fillText(txt, x, y + (1 - eout(k)) * 14); g.restore();
+  const k = pr(t, t0, o.d ?? 1.4); if (k <= 0) return; g.save(); g.font = `${o.font || '700'} ${size}px ${o.face || '"Cormorant Garamond"'}`; g.textAlign = o.align || 'center'; g.textBaseline = 'middle';
+  g.shadowColor = 'rgba(40,10,20,.55)'; g.shadowBlur = 24; g.globalAlpha = eout(k) * (o.alpha ?? 1); g.fillStyle = col; g.fillText(txt, x, y + (1 - eout(k)) * 16); g.restore();
 }
 
 // ---------------- scenes ----------------
 const V = {};
 const cam = (g, z, cx = W / 2, cy = H / 2) => { g.translate(W / 2, H / 2); g.scale(z, z); g.translate(-cx, -cy); };
-V.title = (g, t, d, a) => { cloth(g, t); g.save(); cam(g, 1 + d * .004);
-  oniko(g, 960, 370, 270, pr(t, .6, 9), CREAM, { rings: 5, spin: t * .02 }); oniko(g, 960, 370, 110, pr(t, 3, 4), GOLD, { rings: 3, spin: -t * .03 });
-  zigzag(g, 0, W, 90, 18, pr(t, 1, 3)); zigzag(g, 0, W, 990, 18, pr(t, 1.6, 3));
+const S0 = SKY;
+V.title = (g, t, d) => { const S = S0.dawn, rise = eout(pr(t, 0, 20)); g.save(); cam(g, 1.06 - t * .002);
+  sky(g, S, t, { sx: 1300, sy: HOR + 40 - rise * 150, sr: 80, rays: rise, glow: .6 + rise * .5 }); clouds(g, S, t, { seed: 3, n: 7 }); birds(g, t, rise, 4); land(g, S); palm(g, 260, 1000, 380, t); palm(g, 380, 1010, 300, t + 1); g.restore();
+  flare(g, 1300, HOR + 40 - rise * 150, rise);
+  words(g, 'Thank you Lord...', 760, 460, 92, CREAM, t, 4.2, { face: 'Caveat', alpha: 1 - pr(t, 7.8, 1) });
+  words(g, 'Ni Gbogbo Ona E Se', 760, 420, 132, CREAM, t, 8.6, { d: 2.2 });
+  words(g, 'Metheues', 760, 530, 62, GOLD2, t, 10.0); words(g, 'Metheues Music', 760, 595, 40, CREAM, t, 15.0); };
+V.start = (g, t, d) => { const S = S0.sunset; g.save(); cam(g, 1.05 - d * .004, 960, 640); sky(g, S, t, { sx: 1500, sy: HOR - 30, sr: 95 }); clouds(g, S, t, { seed: 5 }); land(g, S);
+  house(g, 520, 965, 260); acacia(g, 1600, 960, 330); ground(g, S, 960); shadowMan(g, 960, 1010, 470, t, { pose: POSE.stand, turn: -.45, sunSide: 1 }); g.restore(); };
+V.road = (g, t, d) => { const S = S0.sunset; g.save(); cam(g, 1.0 + d * .012, 1015, 700); sky(g, S, t, { sx: 1015, sy: HOR - 10, sr: 110, rays: .6 }); clouds(g, S, t, { seed: 6 }); land(g, S, { layers: 3 }); road(g, S);
+  const u = clamp(.1 + d * .03); shadowMan(g, lerp(1020, 1050, u), lerp(1040, 900, u), lerp(420, 230, u), t, { pose: 'walk', turn: .9, sunSide: 0 }); g.restore(); flare(g, 1015, HOR - 10, .7); };
+V.steps = (g, t, d) => { const S = S0.sunset; sky(g, S, t, { sx: 300, sy: HOR - 60, sr: 100, rays: .5 }); clouds(g, S, t, { seed: 8 }); land(g, S, { layers: 3 }); road(g, S);
+  colourMan(g, 1380, 1300, 1050, t, { mode: 'bust', turn: -.3, look: -.8, sunSide: -1 }); };
+V.hand = (g, t, d) => { const S = S0.gold; g.save(); cam(g, 1.0 + d * .008, 960, 560); sky(g, S, t, { sun: false }); clouds(g, S, t, { seed: 11, n: 12, dark: .35 });
+  godRays(g, 900, 120, pr(d, .2, 2), t, 980); g.save(); g.globalCompositeOperation = 'lighter'; const rg = g.createRadialGradient(900, 120, 0, 900, 120, 380); rg.addColorStop(0, rgba(GOLD2, .8 * pr(d, 0, 1.5))); rg.addColorStop(1, rgba(GOLD, 0)); g.fillStyle = rg; g.fillRect(0, 0, W, H); g.restore();
+  land(g, S); ground(g, S, 965); shadowMan(g, 980, 1010, 440, t, { pose: POSE.halfup, turn: .1, look: 0, sunSide: -1 }); g.restore(); };
+V.night = (g, t, d, a) => { const S = S0.night; g.save(); cam(g, 1.04 - d * .004); sky(g, S, t, { sun: false, stars: 1, moon: [1500, 200] }); clouds(g, S, t, { seed: 14, n: 5, speed: .5 }); land(g, S);
+  if (a.fog) { const fg = g.createLinearGradient(0, 640, 0, H); fg.addColorStop(0, 'rgba(120,130,190,0)'); fg.addColorStop(1, `rgba(120,130,190,${.55 * pr(d, 0, 2)})`); g.fillStyle = fg; g.fillRect(0, 600, W, H); }
+  ground(g, S, 965); shadowMan(g, a.x ?? 960, 1010, 470, t, { pose: a.pose || POSE.stand, turn: a.turn ?? .2, look: a.look, rim: '#B9C4FF', ink: '#05060F', sunSide: 1 }); g.restore(); };
+V.beside = (g, t, d) => { const S = S0.night; g.save(); cam(g, 1.02 + d * .006); sky(g, S, t, { sun: false, stars: 1, moon: [1600, 180] }); land(g, S); ground(g, S, 965);
+  presence(g, 1180, 1000, 900, pr(d, 0, 2.2), t); shadowMan(g, 840, 1010, 500, t, { pose: POSE.stand, turn: -.35, look: 1, sunSide: 1 }); g.restore(); };
+V.shield = (g, t, d) => { const S = S0.dawn; g.save(); cam(g, 1.0 + d * .01, 960, 640); sky(g, S, t, { sx: 1350, sy: HOR + 60 - pr(d, 0, 4) * 60, sr: 120, rays: pr(d, 0, 3), glow: 1.3 }); clouds(g, S, t, { seed: 16, n: 6 });
+  rain(g, t, .7 * (1 - pr(d, 0, 2))); land(g, S); ground(g, S, 965); shadowMan(g, 760, 1010, 520, t, { pose: POSE.chest, turn: .25, sunSide: 1 }); g.restore(); };
+// chorus: thanksgiving at sunrise; the sun is beside him, never behind his head
+const ROUND = [{ S: 'sunrise', sx: 560 }, { S: 'gold', sx: 1380 }, { S: 'dawn', sx: 560 }];
+V.praise = (g, t, d, a) => { const R = ROUND[a.round], S = S0[R.S], sw = swell(t), big = a.baba ? pr(t, a.babaT, 1.6) : 0, sh = a.shot || 'full';
+  const sx = a.side > 0 ? 560 : 1360, hx = a.side > 0 ? 1300 : 620, sy = HOR - 120 - a.round * 40;
+  g.save(); cam(g, 1.0 + d * .006 + sw * .015, 960, 600);
+  sky(g, S, t, { sx, sy, sr: 120 + big * 30, rays: .6 + big * .8, glow: 1 + big * .5 + sw * .3 }); clouds(g, S, t, { seed: 20 + a.round, n: 8, high: .7 }); birds(g, t, .9, 6 + a.round); land(g, S, { seed: 2 + a.round });
+  if (a.round === 1) { palm(g, 180, 990, 420, t); palm(g, 1760, 1000, 360, t + 2); }
+  if (a.round === 2) { // a crowd of worshippers on the hill with him
+    for (let i = 0; i < 14; i++) { const R2 = rng(70 + i), x = 120 + i * 130 + R2() * 40; if (Math.abs(x - hx) < 160) continue; shadowMan(g, x, 1010 + R2() * 20, 300 + R2() * 80, t + i * .7, { pose: i % 3 ? 'sway' : POSE.halfup, turn: R2() - .5, mouth: false, sunSide: sx < x ? -1 : 1 }); } }
+  ground(g, S, 980);
+  if (sh === 'full') shadowMan(g, hx, 1030, 560, t, { pose: 'sway', turn: .1, sunSide: sx < hx ? -1 : 1 });
+  else if (sh === 'wide') { g.restore(); g.save(); cam(g, 1.0 + d * .004, 960, 560); shadowMan(g, hx, 1000, 260, t, { pose: 'sway', turn: .1, sunSide: sx < hx ? -1 : 1 }); }
+  else if (sh === 'kneel') shadowMan(g, hx, 1100, 560, t, { pose: POSE.pray, turn: .2, expr: 'cool', look: 0, sunSide: sx < hx ? -1 : 1 });
   g.restore();
-  words(g, 'Thank you Lord...', 960, 770, 96, CREAM, t, 4.2, { d: 1.6, alpha: 1 - pr(t, 7.6, 1) });
-  words(g, 'Ni Gbogbo Ona E Se', 960, 770, 140, CREAM, t, 8.4, { face: 'Cormorant Garamond', d: 2, glow: 10 });
-  words(g, 'Metheues', 960, 880, 64, GOLD, t, 10.0, { face: 'Cormorant Garamond', d: 1.4 });
-  words(g, 'Metheues Music', 960, 945, 42, PALE, t, 15.0, { face: 'Cormorant Garamond', d: 1.4 });
-};
-V.start = (g, t, d, a) => { cloth(g, t); hills(g, pr(d, 0, 2)); g.save(); cam(g, 1.06 - d * .006, 960, 700);
-  house(g, 520, 900, 300, pr(d, .2, 1.6)); road(g, pr(d, .6, 5) * .35);
-  hero(g, 980, 1000, 560, t, { pose: POSE.stand, turn: .35, look: -1 }); g.restore(); };
-V.road = (g, t, d, a) => { cloth(g, t); hills(g, 1); g.save(); cam(g, 1.0 + d * .01, 960, 640);
-  road(g, a.k0 + pr(d, 0, 5) * (1 - a.k0)); const u = clamp(.04 + d * .022), p = ROAD(u);
-  hero(g, p.x, p.y, 520 * (1 - u * .9), t, { pose: 'walk', turn: .6, mouth: false }); g.restore(); };
-V.steps = (g, t, d, a) => { cloth(g, t); hills(g, 1, 0); road(g, 1);
-  for (let i = 0; i < 12; i++) { const u = .06 + i * .045, p = ROAD(u); footprint(g, p.x + (i % 2 ? 24 : -24) * (1 - u), p.y, 34 * (1 - u * .8), (i % 2 ? .15 : -.15), pr(d, i * .32, .8)); }
-  hero(g, 1500, 1060, 640, t, { mode: 'bust', turn: -.25, look: -1 }); };
-V.hand = (g, t, d, a) => { cloth(g, t); hills(g, 1); road(g, 1); g.save(); cam(g, 1.0 + d * .008, 960, 520);
-  palm(g, 960, 330, 420, pr(d, .2, 2.4)); presence(g, 960, 900, 700, pr(d, .8, 2) * .6, t);
-  const p = ROAD(.3); hero(g, p.x, p.y + 40, 360, t, { pose: POSE.halfup, turn: .1, look: 0 }); g.restore(); };
-V.night = (g, t, d, a) => { cloth(g, t, 1); g.save(); cam(g, 1.04 - d * .005);
-  moon(g, 1500, 220, 90, pr(d, .2, 2)); for (let i = 0; i < 40; i++) { const R = rng(30 + i), x = R() * W, y = R() * 520; dye(g, pr(d, R() * 2, 1) * (.4 + .6 * Math.abs(Math.sin(t + i))), PALE, g => { circ(g, x, y, 2 + R() * 3); g.fill(); }); }
-  hills(g, .3, 1); if (a.fog) { g.save(); g.globalAlpha = .35 * pr(d, 0, 2); const fg = g.createLinearGradient(0, 600, 0, H); fg.addColorStop(0, 'rgba(150,170,220,0)'); fg.addColorStop(1, 'rgba(150,170,220,.8)'); g.fillStyle = fg; g.fillRect(0, 560, W, H); g.restore(); }
-  hero(g, a.x ?? 960, 1010, 600, t, { pose: a.pose || POSE.stand, turn: a.turn ?? .2, expr: a.expr, look: a.look }); g.restore(); };
-V.beside = (g, t, d, a) => { cloth(g, t, .8); hills(g, .3, 1); g.save(); cam(g, 1.02 + d * .006);
-  presence(g, 1180, 1000, 900, pr(d, 0, 2.2), t); hero(g, 820, 1010, 620, t, { pose: POSE.stand, turn: -.3, look: 1 }); g.restore(); };
-V.shield = (g, t, d, a) => { cloth(g, t, .6); g.save(); cam(g, 1.0 + d * .01, 960, 600);
-  oniko(g, 960, 790, 520, pr(d, 0, 3), GOLD, { rings: 4, spin: t * .05 }); rain(g, t, .6 * (1 - pr(d, 1, 2)));
-  hero(g, 960, 1010, 600, t, { pose: POSE.chest, turn: .12, glow: .6 * pr(d, .5, 2) }); g.restore(); };
-// chorus: arms raised in thanks; a gold sun of oniko rings blooms on "o Baba"
-V.praise = (g, t, d, a) => { const r = a.round; cloth(g, t, r === 0 ? .25 : 0); g.save(); cam(g, 1.0 + d * .006 + swell(t) * .02, 960, 560);
-  if (r === 1) panelWall(g, t, a.t0, { seed: 7, alpha: .3 }); if (r === 2) { panelWall(g, t, a.t0 - 3, { seed: 2, alpha: .24 }); }
-  const big = a.baba ? pr(t, a.babaT, 1.6) : 0, sw = swell(t), sh = a.shot || 'full', side = (a.side ?? 1);
-  const sx = sh === 'wide' ? 960 : 960 - side * 420, sy = sh === 'wide' ? 330 : 420, hx = sh === 'wide' ? 960 : 960 + side * 380;
-  oniko(g, sx, sy, (sh === 'wide' ? 240 : 280) + sw * 90, pr(d, 0, 2.6), CREAM, { rings: 5, spin: t * .04 });
-  if (big > 0) { oniko(g, sx, sy, (sh === 'wide' ? 330 : 400) + sw * 40, big, GOLD, { rings: 4, spin: -t * .03 }); g.save(); g.globalCompositeOperation = 'lighter'; const rg = g.createRadialGradient(sx, sy, 0, sx, sy, 700); rg.addColorStop(0, rgba(GOLD2, .32 * big)); rg.addColorStop(1, rgba(GOLD, 0)); g.fillStyle = rg; g.fillRect(0, 0, W, H); g.restore(); }
-  if (r >= 1) for (let i = 0; i < 6; i++) leaf(g, sx + Math.cos(i / 6 * Math.PI * 2 + t * .05) * 470, sy + Math.sin(i / 6 * Math.PI * 2 + t * .05) * 360, 80, i, pr(d, .5 + i * .2, 1.2) * .8, r === 2 ? GOLD : CREAM);
-  if (sh === 'full') hero(g, hx, 1040, 640, t, { pose: 'sway', turn: -side * .2, glow: big * .5 });
-  else if (sh === 'bust') hero(g, hx, 1280, 1050, t, { mode: 'bust', turn: -side * .25, look: -side * .6, glow: big * .5 });
-  else if (sh === 'wide') hero(g, hx, 1010, 340, t, { pose: 'sway', turn: .08, glow: big * .5 });
-  else if (sh === 'kneel') hero(g, hx, 1100, 640, t, { pose: POSE.pray, turn: -side * .25, expr: 'cool', look: -side, glow: big * .5 });
-  g.restore(); };
-V.shelter = (g, t, d, a) => { cloth(g, t); g.save(); cam(g, 1.0 + d * .008, 960, 620); house(g, 960, 960, 900, pr(d, 0, 2)); hero(g, 960, 1000, 520, t, { pose: POSE.firm, turn: .1 }); g.restore(); };
-V.guide = (g, t, d, a) => { cloth(g, t, .7); hills(g, .5, 1); road(g, 1, PALE); star(g, 1400, 200, 80, pr(d, 0, 1.4), GOLD);
-  g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = .22 * pr(d, .4, 1.5); g.fillStyle = GOLD2; P(g); g.moveTo(1400, 200); g.lineTo(1100, 1080); g.lineTo(1500, 1080); g.fill(); g.restore();
-  const p = ROAD(.15); hero(g, p.x, p.y, 470, t, { pose: 'walk', turn: .5, mouth: true }); };
-V.storm = (g, t, d, a) => { cloth(g, t, .8); storm(g, t, a.t0, pr(d, 0, 2.4)); hero(g, 960, 1010, 600, t, { pose: POSE.firm, turn: .1, look: 0 }); };
-V.fight = (g, t, d, a) => { cloth(g, t, .7); storm(g, t, a.t0, 1 - pr(d, .5, 2.4) * .6);
-  oniko(g, 960, 800, 560, pr(d, 0, 1.6), GOLD, { rings: 3, spin: t * .1 }); hero(g, 960, 1010, 600, t, { pose: POSE.firm, turn: .1, glow: .5 * pr(d, .4, 1.6) }); };
-V.unknown = (g, t, d, a) => { cloth(g, t, .9); // he sleeps; gold threads weave behind him unseen
-  const R = rng(4); for (let i = 0; i < 14; i++) { const y = 120 + i * 60, k = pr(d, i * .2, 1.2); dye(g, k * .7, GOLD, g => { g.lineWidth = 2; P(g); g.moveTo(0, y); for (let x = 0; x <= W * k; x += 40) g.lineTo(x, y + Math.sin(x * .01 + i) * 18); g.stroke(); }, { glow: 8 }); }
-  hero(g, 960, 1300, 1000, t, { mode: 'bust', turn: .15, blink: 1, expr: 'cool', mouth: false }); };
-V.loom = (g, t, d, a) => { cloth(g, t); // threads cross into a finished panel: "working things for good"
-  const k = pr(d, 0, 2.8); for (let i = 0; i < 18; i++) { const x = 560 + i * 45; dye(g, clamp(k * 2 - i * .05), PALE, g => { g.lineWidth = 3; P(g); g.moveTo(x, 120); g.lineTo(x, 120 + 760 * clamp(k * 1.6)); g.stroke(); }); }
-  for (let j = 0; j < 14; j++) { const y = 150 + j * 52; dye(g, clamp(k * 2 - 1 - j * .04), GOLD, g => { g.lineWidth = 4; P(g); g.moveTo(560, y); g.lineTo(560 + 770 * clamp((k - .3) * 1.8), y); g.stroke(); }); }
-  panel(g, 945, 500, 300, 3, pr(d, 2.2, 1.2), GOLD); hero(g, 1560, 1060, 600, t, { pose: POSE.open, turn: -.4, look: -1 }); };
-V.bless = (g, t, d, a) => { cloth(g, t); g.save(); cam(g, 1.03 - d * .004);
-  [[300, 320], [1620, 300], [380, 760], [1560, 770], [960, 170], [700, 520], [1220, 520]].forEach(([x, y], i) => flower(g, x, y, 90 + (i % 3) * 20, pr(d, i * .4, 1.4), i % 2 ? GOLD : CREAM));
-  hero(g, 960, 1010, 600, t, { pose: POSE.open, turn: .1 }); g.restore(); };
-V.love = (g, t, d, a) => { cloth(g, t); g.save(); cam(g, 1.0 + d * .01, 960, 520); heart(g, 960, 470, 700, pr(d, 0, 2.4)); hero(g, 960, 1040, 560, t, { pose: POSE.chest, turn: .1, glow: .4 * pr(d, 1, 2) }); g.restore(); };
-V.door = (g, t, d, a) => { cloth(g, t); door(g, 960, 960, 520, 760, eio(pr(d, .8, 1.8)), pr(d, 0, 1)); hero(g, 960, 1060, 420, t, { pose: POSE.open, turn: 0, look: 0 }); };
-V.prayer = (g, t, d, a) => { cloth(g, t, .5); for (let i = 0; i < 26; i++) { const R = rng(60 + i), x = 960 + (R() - .5) * 500, y0 = 760 - ((t * (40 + R() * 40) + R() * 600) % 700);
-  dye(g, pr(d, R(), 1) * clamp((y0 - 60) / 300), i % 3 ? CREAM : GOLD, g => { circ(g, x, y0, 3 + R() * 4); g.fill(); }); }
-  hero(g, 960, 1120, 680, t, { pose: POSE.pray, turn: .15, expr: 'cool', look: 0 }); };
-V.miracle = (g, t, d, a) => { cloth(g, t, .7); for (let i = 0; i < 18; i++) { const R = rng(90 + i), x = 200 + R() * 1520, y = 120 + R() * 700; star(g, x, y, 14 + R() * 20, pr(d, i * .14, .9) * (.6 + .4 * Math.sin(t * 2 + i)), GOLD); }
-  hero(g, 960, 1010, 560, t, { pose: POSE.stand, turn: .1, look: 0, mouth: true }); };
-V.deserve = (g, t, d, a) => { cloth(g, t, .3); presence(g, 960, 1060, 1060, pr(d, 0, 2), t); hero(g, 960, 1300, 1000, t, { mode: 'bust', turn: .1, look: 0, expr: 'cool' }); };
-V.grateful = (g, t, d, a) => { cloth(g, t); oniko(g, 600, 430, 330, pr(d, 0, 2), CREAM, { rings: 5, spin: t * .02 }); oniko(g, 600, 430, 160, pr(d, .6, 2), GOLD, { rings: 3, spin: -t * .03 });
-  hero(g, 1300, 1040, 620, t, { pose: POSE.chest, turn: -.2, glow: .3 }); };
-V.credits = (g, t, d, a) => { cloth(g, t); zigzag(g, 0, W, 90, 18, 1); zigzag(g, 0, W, 990, 18, 1); dotsLine(g, 1050, 640, 1650, 640, 24, 4, pr(d, .5, 2));
-  hero(g, 560, 1010, 640, t, { pose: d > 3 ? POSE.wave : POSE.chest, turn: .15, mouth: false });
-  words(g, 'Metheues', 1350, 430, 120, GOLD, t, a.t0 + .1, { face: 'Cormorant Garamond' }); words(g, 'Metheues Music', 1350, 560, 70, CREAM, t, a.t0 + 4.4, { face: 'Cormorant Garamond' }); };
+  if (sh === 'bust') colourMan(g, hx, 1300, 1050, t, { mode: 'bust', turn: sx < hx ? -.25 : .25, look: sx < hx ? -.6 : .6, sunSide: sx < hx ? -1 : 1 });
+  flare(g, sx, sy, .5 + big * .5); };
+V.shelter = (g, t, d) => { const S = S0.storm; g.save(); cam(g, 1.0 + d * .008, 960, 640); sky(g, S, t, { sun: false }); clouds(g, S, t, { seed: 30, n: 14, dark: .8, speed: 3 }); rain(g, t, .8); land(g, S);
+  ground(g, S, 965); acacia(g, 900, 980, 640, '#0B0B0F'); shadowMan(g, 1010, 1010, 430, t, { pose: POSE.firm, turn: .1, rim: '#C9CCD8', ink: '#0B0B0F' }); g.restore(); };
+V.guide = (g, t, d) => { const S = S0.night; sky(g, S, t, { sun: false, stars: .7 }); g.save(); g.fillStyle = '#FFF6DC'; g.shadowColor = GOLD; g.shadowBlur = 50 + 20 * breath(t); circ(g, 1400, 190, 12); g.fill(); g.restore();
+  godRays(g, 1400, 190, .5 * pr(d, 0, 1.5), t, 1080); land(g, S, { layers: 3 }); road(g, S); shadowMan(g, 1040, 1010, 360, t, { pose: 'walk', turn: .85, sunSide: 1, rim: GOLD2 }); };
+V.storm = (g, t, d, a) => { const S = S0.storm; g.save(); cam(g, 1.02 + Math.sin(t * 9) * .002); sky(g, S, t, { sun: false }); clouds(g, S, t, { seed: 33, n: 16, dark: 1, speed: 6 }); lightning(g, t, a.t0); rain(g, t, 1);
+  land(g, S); ground(g, S, 965); shadowMan(g, 960, 1010, 520, t, { pose: POSE.firm, turn: .1, rim: '#C9CCD8', ink: '#0B0B0F' }); g.restore(); };
+V.fight = (g, t, d, a) => { const S = S0.storm, k = pr(d, .4, 2.4); g.save(); cam(g, 1.0 + d * .01); sky(g, S, t, { sun: false }); clouds(g, S, t, { seed: 33, n: 16, dark: 1 - k * .7, speed: 6 });
+  godRays(g, 960, -40, k, t, 960); rain(g, t, 1 - k); land(g, S); ground(g, S, 965); shadowMan(g, 960, 1010, 520, t, { pose: k > .5 ? POSE.halfup : POSE.firm, turn: .1, rim: k > .3 ? GOLD2 : '#C9CCD8' }); g.restore(); };
+V.unknown = (g, t, d) => { const S = S0.night; sky(g, S, t, { sun: false, stars: 1 }); // he sleeps; dawn creeps up behind him unseen
+  g.save(); g.globalCompositeOperation = 'lighter'; const k = pr(d, 0, 4); const gr = g.createLinearGradient(0, HOR, 0, 200); gr.addColorStop(0, rgba('#FF9A55', .6 * k)); gr.addColorStop(1, 'rgba(255,150,80,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, HOR + 100); g.restore();
+  land(g, S); colourMan(g, 960, 1300, 1050, t, { mode: 'bust', blink: 1, expr: 'cool', mouth: false, set: 'night', warm: '#8090FF', sunSide: 1 }); };
+V.grow = (g, t, d) => { const S = S0.sunrise, k = eio(pr(d, 0, 2.8)); sky(g, S, t, { sx: 1450, sy: HOR - 60 * k, sr: 100, rays: k }); clouds(g, S, t, { seed: 40 }); land(g, S); ground(g, S, 965);
+  // a sapling grows into a tree: "working things for good"
+  g.save(); g.translate(760, 975); g.scale(.2 + k * .8, .2 + k * .8); acacia(g, 0, 0, 640); g.restore();
+  shadowMan(g, 1180, 1010, 450, t, { pose: POSE.open, turn: -.3, look: -1, sunSide: 1 }); };
+V.bless = (g, t, d) => { const S = S0.gold; g.save(); cam(g, 1.03 - d * .004); sky(g, S, t, { sx: 1500, sy: HOR - 140, sr: 100, rays: .7 }); clouds(g, S, t, { seed: 44 }); birds(g, t, 1, 9); land(g, S); ground(g, S, 965); flowers(g, t, pr(d, 0, 3));
+  shadowMan(g, 900, 1010, 500, t, { pose: POSE.open, turn: .1, sunSide: 1 }); motes(g, t, 960, 600, 800, 300, 1, 50); g.restore(); };
+V.love = (g, t, d) => { const S = S0.sunset; sky(g, S, t, { sx: 460, sy: HOR - 80, sr: 120, rays: .6, glow: 1.2 }); clouds(g, S, t, { seed: 47 }); land(g, S);
+  colourMan(g, 1250, 1300, 1050, t, { mode: 'bust', turn: -.25, look: -.4, sunSide: -1 }); flare(g, 460, HOR - 80, .8); };
+V.door = (g, t, d) => { const S = S0.dawn, k = eio(pr(d, .6, 2)); sky(g, S, t, { sun: false }); clouds(g, S, t, { seed: 50 }); land(g, S); ground(g, S, 965);
+  g.fillStyle = INK; g.fillRect(860, 520, 30, 450); g.fillRect(1030, 520, 30, 450); g.fillRect(860, 500, 200, 30); // a doorway standing on the hill
+  g.save(); g.globalCompositeOperation = 'lighter'; const gr = g.createLinearGradient(0, 530, 0, 970); gr.addColorStop(0, rgba(GOLD2, .95 * k)); gr.addColorStop(1, rgba(GOLD, .6 * k)); g.fillStyle = gr; g.fillRect(890, 530, 140, 440);
+  g.globalAlpha = .25 * k; P(g); g.moveTo(890, 970); g.lineTo(1030, 970); g.lineTo(1500, H); g.lineTo(420, H); g.fill(); g.restore();
+  g.fillStyle = INK; const dw = 140 * (1 - k * .9); g.fillRect(890, 530, dw / 2, 440); g.fillRect(1030 - dw / 2, 530, dw / 2, 440);
+  shadowMan(g, 960, 1060, 300 + d * 8, t, { pose: POSE.open, turn: 0, flip: false, sunSide: 0, rim: GOLD2 }); };
+V.prayer = (g, t, d) => { const S = S0.sunset; sky(g, S, t, { sx: 1450, sy: HOR + 20, sr: 90 }); clouds(g, S, t, { seed: 55 }); land(g, S); ground(g, S, 965); lanterns(g, t, pr(d, 0, 1.5));
+  shadowMan(g, 900, 1100, 560, t, { pose: POSE.pray, turn: .2, expr: 'cool', look: 0, sunSide: 1 }); };
+V.miracle = (g, t, d) => { const S = S0.night; sky(g, S, t, { sun: false, stars: pr(d, 0, 3) }); land(g, S); ground(g, S, 965);
+  for (let i = 0; i < 3; i++) { const p = pr(d, .5 + i * .7, 1.2), x = 500 + i * 450, y = 140 + i * 30; if (p > 0 && p < 1) { g.save(); g.strokeStyle = `rgba(255,240,210,${(1 - p)})`; g.lineWidth = 3; P(g); g.moveTo(x + p * 300, y + p * 120); g.lineTo(x + p * 300 - 80, y + p * 120 - 32); g.stroke(); g.restore(); } }
+  shadowMan(g, 960, 1010, 470, t, { pose: POSE.stand, turn: .1, look: 0, rim: '#B9C4FF', ink: '#05060F' }); };
+V.deserve = (g, t, d) => { const S = S0.dawn; sky(g, S, t, { sun: false }); clouds(g, S, t, { seed: 60 }); godRays(g, 960, -60, pr(d, 0, 2), t, 960); land(g, S);
+  colourMan(g, 960, 1300, 1050, t, { mode: 'bust', turn: .1, look: 0, expr: 'cool', blink: 1, mouth: false, sunSide: 1 }); };
+V.grateful = (g, t, d) => { const S = S0.sunset; g.save(); cam(g, 1.02 + d * .004); sky(g, S, t, { sx: 560, sy: HOR - 20, sr: 120, rays: .8, glow: 1.2 }); clouds(g, S, t, { seed: 66 }); birds(g, t, .8, 12); land(g, S); ground(g, S, 965);
+  shadowMan(g, 1250, 1010, 520, t, { pose: POSE.chest, turn: -.25, sunSide: -1 }); g.restore(); flare(g, 560, HOR - 20, .8); };
+V.credits = (g, t, d, a) => { const S = S0.sunset, sink = pr(d, 0, 9); sky(g, S, t, { sx: 1300, sy: HOR - 40 + sink * 90, sr: 110, glow: 1 - sink * .5 }); clouds(g, S, t, { seed: 70 }); land(g, S); ground(g, S, 965);
+  palm(g, 1750, 1010, 380, t); shadowMan(g, 560, 1010, 500, t, { pose: d > 3 ? POSE.wave : POSE.chest, turn: .2, mouth: false, sunSide: 1 });
+  words(g, 'Metheues', 1250, 380, 120, CREAM, t, a.t0 + .1); words(g, 'Metheues Music', 1250, 500, 66, GOLD2, t, a.t0 + 4.4); };
 
 // ---------------- shot list ----------------
 const LINES = TM.lines, byS = s => LINES.filter(l => l.sec === s), SHOTS = [];
 const at = (t0, v, a = {}) => SHOTS.push({ t0, v, a: { ...a, t0 } });
 at(0, 'title');
-const v1 = byS('verse1'); [['start'], ['road', { k0: .3 }], ['steps'], ['hand'], ['night', { look: 0 }], ['night', { fog: 1, pose: POSE.open, turn: .5, look: 1 }], ['beside'], ['shield']]
+const v1 = byS('verse1'); [['start'], ['road'], ['steps'], ['hand'], ['night', { look: 0 }], ['night', { fog: 1, pose: POSE.open, turn: .5, look: 1 }], ['beside'], ['shield']]
   .forEach(([v, a], i) => at(v1[i].t0 - (i ? .4 : 4), v, a || {}));
 const chorus = (sec, round) => byS(sec).forEach((l, i) => at(l.t0 - .4, 'praise', { round, shot: ['full', 'full', 'bust', 'wide', 'kneel', 'full'][i], side: [1, -1, 1, 1, -1, 1][i], baba: i % 2 === 1, babaT: l.e - 1.6 }));
 chorus('chorus1', 0);
-const v2 = byS('verse2'); ['shelter', 'guide', 'storm', 'fight', 'unknown', 'loom', 'bless', 'love'].forEach((v, i) => at(v2[i].t0 - (i ? .4 : 2.8), v));
+const v2 = byS('verse2'); ['shelter', 'guide', 'storm', 'fight', 'unknown', 'grow', 'bless', 'love'].forEach((v, i) => at(v2[i].t0 - (i ? .4 : 2.8), v));
 chorus('chorus2', 1);
 const brr = byS('bridge'); ['door', 'prayer', 'miracle', 'deserve'].forEach((v, i) => at(brr[i].t0 - .4, v));
 chorus('chorus3', 2);
 at(byS('outro')[0].t0 - 1.5, 'grateful'); at(byS('outro')[1].t0 - .6, 'credits');
 SHOTS.sort((a, b) => a.t0 - b.t0); SHOTS.forEach((s, i) => s.t1 = i + 1 < SHOTS.length ? SHOTS[i + 1].t0 : DUR);
 const PREV = mk(W, H), pvg = PREV.getContext('2d');
-function drawShot(g, sh, t) { g.save(); g.fillStyle = IND3; g.fillRect(0, 0, W, H); V[sh.v](g, t, t - sh.t0, sh.a); g.restore(); }
+function drawShot(g, sh, t) { g.save(); g.fillStyle = '#000'; g.fillRect(0, 0, W, H); V[sh.v](g, t, t - sh.t0, sh.a); g.restore(); }
 
-// ---------------- lyric strip (with an English line under the Yoruba chorus) ----------------
+// ---------------- lyrics (with an English line under the Yoruba chorus) ----------------
 function lyric(g, t) {
   const l = LINES.find(l => t >= l.t0 - .1 && t < l.t1); if (!l || l.sec === 'intro' || (l.sec === 'outro' && l.i >= 1)) return;
   const a = Math.min(pr(t, l.t0 - .1, .3), 1 - pr(t, l.t1 - .3, .3)); if (a <= 0) return; const yo = l.sec.startsWith('chorus');
-  g.save(); g.globalAlpha = a; g.font = '700 50px "Cormorant Garamond"'; const tw = g.measureText(l.text).width;
-  const bh = yo ? 104 : 72, by = 1040 - bh; g.fillStyle = 'rgba(7,13,38,.72)'; g.beginPath(); g.roundRect(W / 2 - tw / 2 - 40, by, tw + 80, bh, 12); g.fill();
-  g.strokeStyle = rgba(PALE, .5); g.lineWidth = 2; g.setLineDash([3, 7]); g.beginPath(); g.roundRect(W / 2 - tw / 2 - 32, by + 8, tw + 64, bh - 16, 8); g.stroke(); g.setLineDash([]);
-  g.fillStyle = CREAM; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(l.text, W / 2, by + 36);
-  if (yo) { g.font = '700 30px Caveat'; g.fillStyle = GOLD2; g.fillText(l.text.endsWith('Baba') ? 'In every way, You have done it, O Father' : 'In every way, You have done it', W / 2, by + 78); }
+  g.save(); g.globalAlpha = a; const sh = g.createLinearGradient(0, 880, 0, H); sh.addColorStop(0, 'rgba(10,4,8,0)'); sh.addColorStop(1, 'rgba(10,4,8,.6)'); g.fillStyle = sh; g.fillRect(0, 880, W, 200);
+  g.font = '700 54px "Cormorant Garamond"'; g.fillStyle = CREAM; g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = 'rgba(0,0,0,.7)'; g.shadowBlur = 14;
+  g.fillText(l.text, W / 2, yo ? 990 : 1010);
+  if (yo) { g.font = '700 32px Caveat'; g.fillStyle = GOLD2; g.fillText(l.text.endsWith('Baba') ? 'In every way, You have done it, O Father' : 'In every way, You have done it', W / 2, 1040); }
   g.restore();
 }
 
@@ -288,9 +264,11 @@ function render(t) {
   if (i > 0 && k < 1) { pvg.setTransform(1, 0, 0, 1, 0, 0); drawShot(pvg, SHOTS[i - 1], t); drawShot(g, sh, t); g.globalAlpha = 1 - eio(k); g.drawImage(PREV, 0, 0); g.globalAlpha = 1; }
   else drawShot(g, sh, t);
   lyric(g, t);
-  const vg = g.createRadialGradient(W / 2, H / 2, H * .42, W / 2, H / 2, H * 1.05); vg.addColorStop(0, 'rgba(4,8,26,0)'); vg.addColorStop(1, 'rgba(4,8,26,.55)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
+  // cinematic finish: letterbox bars, warm vignette
+  const vg = g.createRadialGradient(W / 2, H / 2, H * .45, W / 2, H / 2, H * 1.05); vg.addColorStop(0, 'rgba(20,6,10,0)'); vg.addColorStop(1, 'rgba(20,6,10,.5)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#000'; g.fillRect(0, 0, W, 44); g.fillRect(0, H - 22, W, 22);
   const f = Math.min(pr(t, 0, 2), 1 - pr(t, DUR - 3, 2.8)); if (f < 1) { g.fillStyle = `rgba(0,0,0,${1 - f})`; g.fillRect(0, 0, W, H); }
 }
 window.DUR = DUR; window.render = render; window.EV = []; window.SHOTS = SHOTS;
-Promise.all(['700 60px Caveat', '900 40px Nunito', '700 60px "Cormorant Garamond"'].map(f => document.fonts.load(f))).then(() => document.fonts.ready).then(() => { render(0); window.READY = true; });
+Promise.all(['700 60px Caveat', '700 60px "Cormorant Garamond"'].map(f => document.fonts.load(f))).then(() => document.fonts.ready).then(() => { render(0); window.READY = true; });
 })();
