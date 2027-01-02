@@ -1,13 +1,12 @@
 # python3 edit_v.py → out_v/p*.mp4 and cityboy-street-interview-woolwich-vertical.mp4 (9:16 for TikTok, Reels, X, Status)
-# Same scene order, cuts and sound as edit.py; the phone footage fills the frame and the side-panel text moves to a
-# brand bug, a question card (first seconds of each scene) and a scene pill at the top, with name straps above the app UI.
+# Same scene order, cuts and sound as edit.py. Branded band on top (name, place, scene), footage in the middle,
+# info band at the bottom (the question, or the speaker's name strap). No text sits on the footage.
 import json, os, subprocess, sys
 EDL = json.load(open('edl.json'))
-CARD = 7.0  # seconds the question card stays up before it shrinks to the pill
 for seg in EDL:
     g2 = []
     for png, a, b in seg['gfx']:
-        if png.startswith('panel'): g2 += [[png + '_card', a, min(a + CARD, b)], [png + '_pill', min(a + CARD, b), b]]
+        if png.startswith('panel'): g2 += [[png + '_top', a, b], [png + '_bot', a, b]]
         else: g2.append([png, a, b])
     seg['gfx'] = [g for g in g2 if g[2] > g[1]]
 os.makedirs('out_v', exist_ok=True)
@@ -33,11 +32,11 @@ for i, (n, m, seg, a, b) in enumerate(parts):
         if e <= 0 or s >= d: continue
         over.append((g[0], s, e, g[1] - t0 >= 0, g[2] - t0 <= d))
     for g in over: ins += ['-loop', '1', '-t', str(d), '-i', f'gfx_v/{g[0]}.png']
-    fc = ["[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30[v0]"]
+    fc = ["[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,crop=1080:1340:0:230,setsar=1,pad=1080:1920:0:290:color=0x0B0F0C,fps=30[v0]"]
     for k, (png, s, e, fin, fout) in enumerate(over):
         f = "format=rgba"
-        if fin and s > 0 and not png.endswith('_pill'): f += f",fade=t=in:st={s}:d=0.4:alpha=1"
-        if fout and e < d and not png.endswith('_card'): f += f",fade=t=out:st={round(e - .4, 3)}:d=0.4:alpha=1"
+        if fin and s > 0: f += f",fade=t=in:st={s}:d=0.4:alpha=1"
+        if fout and e < d: f += f",fade=t=out:st={round(e - .4, 3)}:d=0.4:alpha=1"
         fc.append(f"[{k + 1}:v]{f}[g{k}]")
         fc.append(f"[v{k}][g{k}]overlay=enable='between(t,{s},{e})'[v{k + 1}]")
     vf = f"[v{len(over)}]fade=t=in:st=0:d={fi},fade=t=out:st={d - fo}:d={fo},format=yuv420p[vo]"
