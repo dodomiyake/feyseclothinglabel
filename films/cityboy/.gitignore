@@ -4,3 +4,5 @@ review/
 src/
 *.mp4
 gfx/_page.html
+out_v/
+gfx_v/_page.html
