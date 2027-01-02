@@ -1,0 +1,412 @@
+{
+ "lines": [
+  {
+   "sec": "intro",
+   "i": 0,
+   "text": "Vibes and Blues...",
+   "t0": 13.25,
+   "e": 14.66,
+   "t1": 15.87
+  },
+  {
+   "sec": "intro",
+   "i": 1,
+   "text": "Metheues…",
+   "t0": 15.95,
+   "e": 16.83,
+   "t1": 17.96
+  },
+  {
+   "sec": "intro",
+   "i": 2,
+   "text": "Metheues Music…",
+   "t0": 18.04,
+   "e": 19.27,
+   "t1": 21.87
+  },
+  {
+   "sec": "intro",
+   "i": 3,
+   "text": "We give You all the glory…",
+   "t0": 26.9,
+   "e": 27.99,
+   "t1": 30.59
+  },
+  {
+   "sec": "verse1",
+   "i": 0,
+   "text": "When I look at my life",
+   "t0": 36.9,
+   "e": 38.14,
+   "t1": 38.07
+  },
+  {
+   "sec": "verse1",
+   "i": 1,
+   "text": "And the places I’ve been",
+   "t0": 38.15,
+   "e": 39.58,
+   "t1": 41.91
+  },
+  {
+   "sec": "verse1",
+   "i": 2,
+   "text": "I see Your hand, Lord",
+   "t0": 41.99,
+   "e": 43.54,
+   "t1": 44.02
+  },
+  {
+   "sec": "verse1",
+   "i": 3,
+   "text": "You were there all along",
+   "t0": 44.1,
+   "e": 45.44,
+   "t1": 46.43
+  },
+  {
+   "sec": "verse1",
+   "i": 4,
+   "text": "When the road was unsure",
+   "t0": 46.51,
+   "e": 47.69,
+   "t1": 47.75
+  },
+  {
+   "sec": "verse1",
+   "i": 5,
+   "text": "And my strength was low",
+   "t0": 47.83,
+   "e": 49.11,
+   "t1": 51.52
+  },
+  {
+   "sec": "verse1",
+   "i": 6,
+   "text": "You fought my battles",
+   "t0": 51.6,
+   "e": 52.9,
+   "t1": 53.45
+  },
+  {
+   "sec": "verse1",
+   "i": 7,
+   "text": "You never let me fall",
+   "t0": 53.53,
+   "e": 54.94,
+   "t1": 55.76
+  },
+  {
+   "sec": "chorus1",
+   "i": 0,
+   "text": "Ìwọ nìkan l’ógo yẹ",
+   "t0": 55.84,
+   "e": 57.93,
+   "t1": 60.53
+  },
+  {
+   "sec": "chorus1",
+   "i": 1,
+   "text": "Ìwọ nìkan l’ógo yẹ",
+   "t0": 60.64,
+   "e": 62.77,
+   "t1": 65.37
+  },
+  {
+   "sec": "chorus1",
+   "i": 2,
+   "text": "Mighty Warrior",
+   "t0": 65.98,
+   "e": 67.29,
+   "t1": 68.29
+  },
+  {
+   "sec": "chorus1",
+   "i": 3,
+   "text": "Great in battle",
+   "t0": 68.37,
+   "e": 69.5,
+   "t1": 70.16
+  },
+  {
+   "sec": "chorus1",
+   "i": 4,
+   "text": "Ìwọ nìkan l’ógo yẹ",
+   "t0": 70.24,
+   "e": 72.34,
+   "t1": 74.94
+  },
+  {
+   "sec": "verse2",
+   "i": 0,
+   "text": "You turned my darkness",
+   "t0": 85.66,
+   "e": 87.28,
+   "t1": 87.76
+  },
+  {
+   "sec": "verse2",
+   "i": 1,
+   "text": "Into a shining light",
+   "t0": 87.84,
+   "e": 89.23,
+   "t1": 89.92
+  },
+  {
+   "sec": "verse2",
+   "i": 2,
+   "text": "What men called failure",
+   "t0": 90.0,
+   "e": 91.77,
+   "t1": 92.48
+  },
+  {
+   "sec": "verse2",
+   "i": 3,
+   "text": "You made it victory",
+   "t0": 92.56,
+   "e": 93.85,
+   "t1": 94.92
+  },
+  {
+   "sec": "verse2",
+   "i": 4,
+   "text": "Every door You opened",
+   "t0": 95.0,
+   "e": 96.66,
+   "t1": 96.82
+  },
+  {
+   "sec": "verse2",
+   "i": 5,
+   "text": "No man could shut again",
+   "t0": 96.9,
+   "e": 98.73,
+   "t1": 99.52
+  },
+  {
+   "sec": "verse2",
+   "i": 6,
+   "text": "You are my defender",
+   "t0": 99.6,
+   "e": 101.2,
+   "t1": 101.81
+  },
+  {
+   "sec": "verse2",
+   "i": 7,
+   "text": "The One who stands for me",
+   "t0": 101.89,
+   "e": 103.47,
+   "t1": 103.76
+  },
+  {
+   "sec": "chorus2",
+   "i": 0,
+   "text": "Ìwọ nìkan l’ógo yẹ",
+   "t0": 103.84,
+   "e": 105.92,
+   "t1": 108.52
+  },
+  {
+   "sec": "chorus2",
+   "i": 1,
+   "text": "Ìwọ nìkan l’ógo yẹ",
+   "t0": 108.64,
+   "e": 110.74,
+   "t1": 113.34
+  },
+  {
+   "sec": "chorus2",
+   "i": 2,
+   "text": "Mighty Warrior",
+   "t0": 113.98,
+   "e": 115.32,
+   "t1": 116.32
+  },
+  {
+   "sec": "chorus2",
+   "i": 3,
+   "text": "Great in battle",
+   "t0": 116.4,
+   "e": 117.75,
+   "t1": 118.16
+  },
+  {
+   "sec": "chorus2",
+   "i": 4,
+   "text": "Ìwọ nìkan l’ógo yẹ",
+   "t0": 118.24,
+   "e": 120.32,
+   "t1": 122.92
+  },
+  {
+   "sec": "bridge",
+   "i": 0,
+   "text": "No one like You",
+   "t0": 123.89,
+   "e": 125.03,
+   "t1": 127.63
+  },
+  {
+   "sec": "bridge",
+   "i": 1,
+   "text": "No one beside You",
+   "t0": 128.38,
+   "e": 129.82,
+   "t1": 132.42
+  },
+  {
+   "sec": "bridge",
+   "i": 2,
+   "text": "You never fail",
+   "t0": 133.64,
+   "e": 134.62,
+   "t1": 134.8
+  },
+  {
+   "sec": "bridge",
+   "i": 3,
+   "text": "You never change",
+   "t0": 134.88,
+   "e": 136.12,
+   "t1": 136.71
+  },
+  {
+   "sec": "bridge",
+   "i": 4,
+   "text": "All of the glory",
+   "t0": 136.79,
+   "e": 138.09,
+   "t1": 138.4
+  },
+  {
+   "sec": "bridge",
+   "i": 5,
+   "text": "Belongs to You",
+   "t0": 138.48,
+   "e": 139.52,
+   "t1": 142.12
+  },
+  {
+   "sec": "chorus3",
+   "i": 0,
+   "text": "Ìwọ nìkan l’ógo yẹ",
+   "t0": 142.25,
+   "e": 144.31,
+   "t1": 146.91
+  },
+  {
+   "sec": "chorus3",
+   "i": 1,
+   "text": "Ìwọ nìkan l’ógo yẹ",
+   "t0": 147.05,
+   "e": 149.04,
+   "t1": 151.64
+  },
+  {
+   "sec": "chorus3",
+   "i": 2,
+   "text": "Mighty Warrior",
+   "t0": 152.38,
+   "e": 153.68,
+   "t1": 154.7
+  },
+  {
+   "sec": "chorus3",
+   "i": 3,
+   "text": "Great in battle",
+   "t0": 154.78,
+   "e": 156.06,
+   "t1": 156.56
+  },
+  {
+   "sec": "chorus3",
+   "i": 4,
+   "text": "Ìwọ nìkan l’ógo yẹ",
+   "t0": 156.64,
+   "e": 158.66,
+   "t1": 161.26
+  },
+  {
+   "sec": "chorus3",
+   "i": 5,
+   "text": "Ìwọ nìkan l’ógo yẹ",
+   "t0": 161.44,
+   "e": 163.44,
+   "t1": 166.04
+  },
+  {
+   "sec": "chorus3",
+   "i": 6,
+   "text": "Ìwọ nìkan l’ógo yẹ",
+   "t0": 166.24,
+   "e": 168.26,
+   "t1": 170.86
+  },
+  {
+   "sec": "chorus3",
+   "i": 7,
+   "text": "Mighty Warrior",
+   "t0": 171.59,
+   "e": 172.89,
+   "t1": 173.94
+  },
+  {
+   "sec": "chorus3",
+   "i": 8,
+   "text": "Great in battle",
+   "t0": 174.02,
+   "e": 175.12,
+   "t1": 175.75
+  },
+  {
+   "sec": "chorus3",
+   "i": 9,
+   "text": "Ìwọ nìkan l’ógo yẹ",
+   "t0": 175.83,
+   "e": 177.92,
+   "t1": 180.52
+  },
+  {
+   "sec": "outro",
+   "i": 0,
+   "text": "Vibes and Blues...",
+   "t0": 181.82,
+   "e": 182.87,
+   "t1": 183.86
+  },
+  {
+   "sec": "outro",
+   "i": 1,
+   "text": "Metheues…",
+   "t0": 183.94,
+   "e": 184.65,
+   "t1": 185.95
+  },
+  {
+   "sec": "outro",
+   "i": 2,
+   "text": "Metheues Music…",
+   "t0": 186.03,
+   "e": 187.2,
+   "t1": 188.95
+  },
+  {
+   "sec": "outro",
+   "i": 3,
+   "text": "Ìwọ nìkan....",
+   "t0": 189.03,
+   "e": 192.31,
+   "t1": 196.81
+  },
+  {
+   "sec": "outro",
+   "i": 4,
+   "text": "l’ógo yẹ.....",
+   "t0": 199.83,
+   "e": 202.74,
+   "t1": 203.52
+  }
+ ]
+}
